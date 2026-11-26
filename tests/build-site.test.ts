@@ -1,6 +1,6 @@
 import { describe, it, expect, afterAll } from 'vitest';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, lstatSync, readdirSync } from 'fs';
-import { join } from 'path';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, lstatSync, readdirSync, realpathSync } from 'fs';
+import { join, dirname } from 'path';
 import { tmpdir } from 'os';
 import { buildSite, linkAstro, matchesOnly } from '../src/site/build-site.js';
 
@@ -24,6 +24,29 @@ describe('linkAstro', () => {
 		const bin = linkAstro(dir);
 		expect(lstatSync(join(dir, 'node_modules', 'astro')).isSymbolicLink()).toBe(true);
 		expect(existsSync(bin)).toBe(true);
+	});
+
+	// The prerender chunk is bundled into <build>/dist and imports astro's deps bare (cookie):
+	// they must resolve to astro's copies, not to a consumer's older hoisted ones.
+	it("links astro's sibling packages too", () => {
+		const dir = join(project, 'link-deps');
+		linkAstro(dir);
+		const astroDeps = dirname(realpathSync(join(dir, 'node_modules', 'astro')));
+		expect(realpathSync(join(dir, 'node_modules', 'cookie'))).toBe(realpathSync(join(astroDeps, 'cookie')));
+		expect(existsSync(join(dir, 'node_modules', '.bin'))).toBe(false);
+	});
+
+	// Hoisted installs keep some deps nested in astro/node_modules, next to a different sibling
+	// version: the nested copy (what astro really uses) must win. Vacuous on layouts without nesting.
+	it("links astro's nested deps over same-named siblings", () => {
+		const dir = join(project, 'link-nested');
+		linkAstro(dir);
+		const astroDir = realpathSync(join(dir, 'node_modules', 'astro'));
+		const nestedDir = join(astroDir, 'node_modules');
+		const nested = existsSync(nestedDir) ? readdirSync(nestedDir).filter((n) => !n.startsWith('.') && !n.startsWith('@')) : [];
+		for (const name of nested) {
+			expect(realpathSync(join(dir, 'node_modules', name))).toBe(realpathSync(join(nestedDir, name)));
+		}
 	});
 });
 

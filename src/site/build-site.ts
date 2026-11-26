@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync, cpSync, rmSync, mkdirSync, symlinkSync, readFileSync } from 'fs';
+import { existsSync, writeFileSync, cpSync, rmSync, mkdirSync, symlinkSync, readFileSync, readdirSync } from 'fs';
 import { join, resolve, dirname } from 'path';
 import { pathToFileURL, fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
@@ -35,10 +35,28 @@ export function linkAstro(buildDir: string): string {
 		throw new Error('[build-site] astro is not installed next to playwright-director — reinstall playwright-director.');
 	}
 	const astroDir = dirname(pkgPath);
-	const link = join(buildDir, 'node_modules', 'astro');
-	mkdirSync(dirname(link), { recursive: true });
-	rmSync(link, { recursive: true, force: true });
-	symlinkSync(astroDir, link, 'junction');
+	// Link astro's siblings too: the prerender chunk bundled into <buildDir>/dist imports astro's
+	// deps bare (cookie), and from there Node would otherwise reach a consumer's older hoisted copy.
+	const modules = join(buildDir, 'node_modules');
+	mkdirSync(modules, { recursive: true });
+	const link = (name: string, target: string) => {
+		const dest = join(modules, name);
+		mkdirSync(dirname(dest), { recursive: true });
+		rmSync(dest, { recursive: true, force: true });
+		symlinkSync(target, dest, 'junction');
+	};
+	// Siblings first, then astro's own nested node_modules: where a hoisted install keeps a different
+	// version next to astro, the nested one (what astro really uses) wins. Scopes are linked per package
+	// so a nested @scope/x does not hide the sibling @scope/y.
+	for (const dir of [dirname(astroDir), join(astroDir, 'node_modules')]) {
+		if (!existsSync(dir)) continue;
+		for (const name of readdirSync(dir)) {
+			if (name.startsWith('.')) continue;
+			if (name.startsWith('@')) {
+				for (const pkg of readdirSync(join(dir, name))) link(`${name}/${pkg}`, join(dir, name, pkg));
+			} else link(name, join(dir, name));
+		}
+	}
 	const { bin } = JSON.parse(readFileSync(pkgPath, 'utf-8'));
 	return join(astroDir, typeof bin === 'string' ? bin : bin.astro);
 }
