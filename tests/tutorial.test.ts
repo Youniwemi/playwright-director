@@ -374,6 +374,8 @@ describe('TutorialCursor', () => {
 		expect(cursorMoveDuration(500, 'auto')).toBe(250);
 		expect(cursorMoveDuration(5000, 'auto')).toBe(600);
 		expect(cursorMoveDuration(500, 80)).toBe(80);
+		expect(cursorMoveDuration(500, -5)).toBe(0);
+		expect(cursorMoveDuration(500, NaN)).toBe(0);
 	});
 
 	it('moveTo with cursorMoveMs 0 jumps without waiting', async () => {

@@ -11,7 +11,7 @@ export interface CursorOptions {
 
 /** Glide duration: fixed when numeric; `auto` = 0.5 ms/px clamped to 150–600 ms. */
 export function cursorMoveDuration(distance: number, opt: number | 'auto'): number {
-	if (opt !== 'auto') return opt;
+	if (opt !== 'auto') return opt > 0 ? opt : 0; // negative / NaN = jump
 	return Math.round(Math.min(600, Math.max(150, distance * 0.5)));
 }
 
@@ -100,6 +100,11 @@ export class TutorialCursor {
 			if (ms > 0 && scale !== 1) {
 				cursor.animate([{ scale: 1 }, { scale, offset: 0.5 }, { scale: 1 }], { duration: ms, easing: 'ease-in-out' });
 			}
+			// Drop the transition once landed: zoom() rewrites left/top every frame and a leftover transition would lag it.
+			// The token stops a late timer from cutting short the next move.
+			const w = window as any;
+			const token = (w.__tutorialCursorMove = (w.__tutorialCursorMove ?? 0) + 1);
+			setTimeout(() => { if (w.__tutorialCursorMove === token) cursor.style.transition = 'none'; }, ms);
 		}, { sx: this.x, sy: this.y, x: targetX, y: targetY, ms, scale });
 
 		if (ms > 0) await this.page.waitForTimeout(ms);

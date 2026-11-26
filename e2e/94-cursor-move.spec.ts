@@ -28,6 +28,13 @@ test.describe('cursor move', () => {
 
 		tutorial.step('Move to B', async () => {
 			await tutorial.click(page.locator('#b'));
+			// Landed: no leftover transition (it would lag zoom(), which rewrites left/top every frame), swell settled
+			const cursor = await page.evaluate(() => {
+				const c = document.getElementById('tutorial-cursor')!;
+				return { transition: c.style.transition, scale: getComputedStyle(c).scale };
+			});
+			expect(cursor.transition).toContain('none');
+			expect(['1', 'none']).toContain(cursor.scale);
 		});
 
 		await tutorial.complete();
