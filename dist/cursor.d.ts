@@ -1,6 +1,7 @@
 import type { Page, Locator } from '@playwright/test';
 export interface CursorOptions {
-    mouseSteps: number;
+    /** Cursor glide duration in ms (CSS transition); 0 = jump */
+    cursorMoveMs: number;
     pauseBeforeClick: number;
 }
 export declare class TutorialCursor {

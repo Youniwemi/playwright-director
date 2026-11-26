@@ -33,8 +33,8 @@ export interface PaceProfile {
 	afterStep: number;
 	/** Hold on the completion screen before the recording ends (ms) */
 	endHold: number;
-	/** Cursor travel steps and pre-click pause; `undefined` = the options */
-	mouseSteps?: number;
+	/** Cursor glide ms and pre-click pause; `undefined` = the options */
+	cursorMoveMs?: number;
 	pauseBeforeClick?: number;
 	/** Multiplier on `typeSlowly` / `typeBlurred` keystroke delays */
 	typingFactor: number;
@@ -72,7 +72,6 @@ export const PACE_PROFILES: Record<Pace, PaceProfile> = {
 		stepDelay: 150,
 		afterStep: 100,
 		endHold: 1500,
-		mouseSteps: 15,
 		pauseBeforeClick: 100,
 		typingFactor: 0.4
 	}

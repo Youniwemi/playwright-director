@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.7
+
+### Changed
+
+- **Cursor moves are one browser round-trip.** `moveTo` used to run `mouseSteps` (25) × (`page.evaluate` + 16 ms wait). Every evaluate is a CDP round-trip; on a loaded machine or busy page each took long, so one move crawled for seconds. Now a single `evaluate` sets a CSS transition (`left`/`top`, ease-out) and the target; the browser animates at its own frame rate.
+- New option **`cursorMoveMs`** (default `20`, `0` = jump): duration of each move. Explicit values win over pace defaults. `pauseBeforeClick` still starts after the move ends.
+- **`mouseSteps` is deprecated and ignored.**
+
 ## 0.6.5
 
 ### Added

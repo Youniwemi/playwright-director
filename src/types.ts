@@ -20,7 +20,9 @@ export interface TutorialOptions {
 	stepDelay?: number;
 	/** Duration of highlight animation in ms (default: 800) */
 	highlightDuration?: number;
-	/** Mouse movement speed - steps for smooth movement (default: 25) */
+	/** Cursor glide duration in ms, one CSS transition per move (default: 20; 0 = jump) */
+	cursorMoveMs?: number;
+	/** @deprecated Ignored since 0.6.7 — use `cursorMoveMs` */
 	mouseSteps?: number;
 	/** Pause after mouse reaches target in ms (default: 300) */
 	pauseBeforeClick?: number;

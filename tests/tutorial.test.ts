@@ -338,7 +338,7 @@ describe('TutorialCursor', () => {
 	it('should initialize cursor element', async () => {
 		const { TutorialCursor } = await import('../src/cursor');
 		const cursor = new TutorialCursor(mockPage as any, {
-			mouseSteps: 25,
+			cursorMoveMs: 80,
 			pauseBeforeClick: 300
 		});
 
@@ -349,13 +349,32 @@ describe('TutorialCursor', () => {
 	it('should animate click', async () => {
 		const { TutorialCursor } = await import('../src/cursor');
 		const cursor = new TutorialCursor(mockPage as any, {
-			mouseSteps: 25,
+			cursorMoveMs: 80,
 			pauseBeforeClick: 300
 		});
 
 		await cursor.animateClick();
 		expect(mockPage.evaluate).toHaveBeenCalled();
 		expect(mockPage.waitForTimeout).toHaveBeenCalledWith(150);
+	});
+
+	it('moveTo makes exactly one evaluate, waits for the glide, then the pre-click pause', async () => {
+		const { TutorialCursor } = await import('../src/cursor');
+		const cursor = new TutorialCursor(mockPage as any, { cursorMoveMs: 80, pauseBeforeClick: 300 });
+
+		await cursor.moveTo(100, 200);
+		expect(mockPage.evaluate).toHaveBeenCalledTimes(1);
+		expect(mockPage.waitForTimeout.mock.calls.map((c: number[]) => c[0])).toEqual([80, 300]);
+		expect(mockPage.mouse.move).toHaveBeenCalledWith(100, 200);
+	});
+
+	it('moveTo with cursorMoveMs 0 jumps without waiting', async () => {
+		const { TutorialCursor } = await import('../src/cursor');
+		const cursor = new TutorialCursor(mockPage as any, { cursorMoveMs: 0, pauseBeforeClick: 100 });
+
+		await cursor.moveTo(10, 20);
+		expect(mockPage.evaluate).toHaveBeenCalledTimes(1);
+		expect(mockPage.waitForTimeout.mock.calls.map((c: number[]) => c[0])).toEqual([100]);
 	});
 });
 

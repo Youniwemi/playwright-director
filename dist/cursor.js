@@ -53,28 +53,27 @@ export class TutorialCursor {
         await this.moveTo(box.x + box.width / 2, box.y + box.height / 2);
     }
     async moveTo(targetX, targetY) {
-        await this.page.evaluate(() => {
+        const ms = this.options.cursorMoveMs;
+        // One CDP round-trip per move: the browser animates left/top with a CSS
+        // transition, so a slow page or loaded machine cannot make the cursor crawl.
+        await this.page.evaluate(({ sx, sy, x, y, ms }) => {
             const cursor = document.getElementById('tutorial-cursor');
-            if (cursor)
+            if (!cursor)
+                return;
+            if (cursor.style.display !== 'block') {
+                // First show (or after navigation): start at the tracked position, no glide.
+                cursor.style.transition = 'none';
+                cursor.style.left = `${sx}px`;
+                cursor.style.top = `${sy}px`;
                 cursor.style.display = 'block';
-        });
-        const startX = this.x;
-        const startY = this.y;
-        const steps = this.options.mouseSteps;
-        for (let i = 1; i <= steps; i++) {
-            const t = i / steps;
-            const eased = 1 - Math.pow(1 - t, 3); // Ease-out cubic
-            const x = startX + (targetX - startX) * eased;
-            const y = startY + (targetY - startY) * eased;
-            await this.page.evaluate(({ x, y }) => {
-                const cursor = document.getElementById('tutorial-cursor');
-                if (cursor) {
-                    cursor.style.left = `${x}px`;
-                    cursor.style.top = `${y}px`;
-                }
-            }, { x, y });
-            await this.page.waitForTimeout(16); // ~60fps
-        }
+                void cursor.offsetWidth; // commit the start position before transitioning
+            }
+            cursor.style.transition = ms > 0 ? `left ${ms}ms ease-out, top ${ms}ms ease-out` : 'none';
+            cursor.style.left = `${x}px`;
+            cursor.style.top = `${y}px`;
+        }, { sx: this.x, sy: this.y, x: targetX, y: targetY, ms });
+        if (ms > 0)
+            await this.page.waitForTimeout(ms);
         this.x = targetX;
         this.y = targetY;
         await this.page.mouse.move(targetX, targetY);

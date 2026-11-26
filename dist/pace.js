@@ -43,7 +43,6 @@ export const PACE_PROFILES = {
         stepDelay: 150,
         afterStep: 100,
         endHold: 1500,
-        mouseSteps: 15,
         pauseBeforeClick: 100,
         typingFactor: 0.4
     }

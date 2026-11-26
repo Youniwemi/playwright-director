@@ -123,9 +123,9 @@ describe('Tutorial pace', () => {
 
 	it('explicit timing options win over the pace defaults', async () => {
 		const { Tutorial } = await import('../src/Tutorial');
-		const tutorial = new Tutorial(page as any, { title: 'T', pace: 'demo', stepDelay: 900, mouseSteps: 40 });
+		const tutorial = new Tutorial(page as any, { title: 'T', pace: 'demo', stepDelay: 900, cursorMoveMs: 40 });
 		expect((tutorial as any).options.stepDelay).toBe(900);
-		expect((tutorial as any).options.mouseSteps).toBe(40);
+		expect((tutorial as any).options.cursorMoveMs).toBe(40);
 		expect((tutorial as any).options.pauseBeforeClick).toBe(PACE_PROFILES.demo.pauseBeforeClick);
 	});
 

@@ -38,7 +38,7 @@ Or use a fixture that wraps this (the consuming project typically provides a `tu
 | `musicVolume` | `number` | `0.15` | Music volume (0–1) |
 | `voiceVolume` | `number` | `2.5` | Voice volume multiplier |
 | `stepDelay` | `number` | `500` | Delay between steps (ms) |
-| `mouseSteps` | `number` | `25` | Cursor animation smoothness |
+| `cursorMoveMs` | `number` | `20` | Duration of each cursor move (ms), one CSS transition; `0` = jump. `mouseSteps` is deprecated and ignored |
 | `customStyles` | `string` | built-in | CSS for overlay |
 | `overlayPosition` | `'TL' \| 'TR' \| 'BL' \| 'BR'` | `'TR'` | Overlay corner position |
 | `links` | `{ app?, docs? }` | — | Gallery buttons + docs cross-links: paths on the site's `appUrl` / `docsUrl`, or full URLs. No effect on the recording (`site.md` §5) |
@@ -593,7 +593,7 @@ TUTORIAL_PACE=demo    TUTORIAL_MODE=true npx playwright test e2e/invoice   # Lin
 | Pause after context / unvoiced step (`stepDelay`) | 500 ms | 200 ms | 150 ms |
 | Pause after each step (unless `delay`) | 300 ms | 150 ms | 100 ms |
 | Hold on the completion screen | 2 s | 1 s | 1.5 s |
-| Cursor (`mouseSteps` / `pauseBeforeClick`) | 25 / 300 ms | 25 / 150 ms | 15 / 100 ms |
+| Cursor (`cursorMoveMs` / `pauseBeforeClick`) | 20 / 300 ms | 20 / 150 ms | 20 / 100 ms |
 | `typeSlowly` / `typeBlurred` delay | ×1 | ×0.6 | ×0.4 |
 
 - **Nothing is lost for the gallery.** What a short pace doesn't say stays in
@@ -605,7 +605,7 @@ TUTORIAL_PACE=demo    TUTORIAL_MODE=true npx playwright test e2e/invoice   # Lin
   `do`/`explain`, the title with `description`, a context's title, or the text
   before the first `'. '` of a custom `voiceText`. So the first sentence must
   stand on its own.
-- **Explicit options win:** `stepDelay`, `mouseSteps`, `pauseBeforeClick` passed
+- **Explicit options win:** `stepDelay`, `cursorMoveMs`, `pauseBeforeClick` passed
   to the constructor override the pace defaults; a step's `delay` overrides
   the after-step pause.
 - Outputs coexist: `invoice`, `invoice-snippet`, `invoice-demo` (and

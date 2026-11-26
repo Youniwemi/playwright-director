@@ -223,8 +223,9 @@ const tutorial = new Tutorial(page, options);
 | `musicVolume` | `number` | `0.15` | Background music volume (0-1) |
 | `voiceVolume` | `number` | `2.5` | Voice volume multiplier |
 | `stepDelay` | `number` | `500` | Delay before the action for non-voiced steps (ms). Voiced steps overlap narration and action instead: the action starts at the estimated end of the `do` sentence inside the clip (25% of the clip for single-phase steps), and the step lasts `max(narration, offset + action)` |
-| `mouseSteps` | `number` | `25` | Cursor animation smoothness |
-| `pace` | `'walkthrough' \| 'snippet' \| 'demo'` | `env TUTORIAL_PACE`, else `'walkthrough'` | How much of the narration is spoken — see [Paces](#paces--one-script-three-cuts). Explicit `stepDelay` / `mouseSteps` / `pauseBeforeClick` win over the pace defaults |
+| `cursorMoveMs` | `number` | `20` | Duration of each cursor move (ms). One CSS transition per move — a single browser round-trip, so it stays fast and fluid on a loaded machine. `0` = jump |
+| `mouseSteps` | `number` | — | **Deprecated, ignored** since 0.6.7 (use `cursorMoveMs`) |
+| `pace` | `'walkthrough' \| 'snippet' \| 'demo'` | `env TUTORIAL_PACE`, else `'walkthrough'` | How much of the narration is spoken — see [Paces](#paces--one-script-three-cuts). Explicit `stepDelay` / `cursorMoveMs` / `pauseBeforeClick` win over the pace defaults |
 | `customStyles` | `string` | built-in | Custom CSS for overlays |
 | `scenes` | `Record<string, SceneOptions>` | — | Named scenes for multi-profile tutorials — see [Multiple user profiles](#multiple-user-profiles) |
 | `focus` | `string \| string[]` | first scene | Scene(s) active when the stage mounts |
