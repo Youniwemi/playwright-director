@@ -6,8 +6,8 @@
       "title": "Two profiles, one video",
       "url": "https://youniwemi.github.io/playwright-director/gallery/two-profiles-one-video/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/two-profiles-one-video-poster.webp",
-      "duration": "0:23",
-      "durationSeconds": 23
+      "duration": "0:22",
+      "durationSeconds": 21.9
     }
   ],
   "https://github.com/Youniwemi/playwright-director/#paces--one-script-three-cuts": [
@@ -18,7 +18,7 @@
       "url": "https://youniwemi.github.io/playwright-director/gallery/first-invoice-walkthrough/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-walkthrough-poster.webp",
       "duration": "1:07",
-      "durationSeconds": 67
+      "durationSeconds": 67.1
     },
     {
       "slug": "first-invoice-docs",
@@ -26,8 +26,8 @@
       "title": "Your first invoice",
       "url": "https://youniwemi.github.io/playwright-director/gallery/first-invoice-docs-snippet/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-docs-snippet-poster.webp",
-      "duration": "0:28",
-      "durationSeconds": 28.2
+      "duration": "0:27",
+      "durationSeconds": 27.4
     },
     {
       "slug": "first-invoice-social",
@@ -36,7 +36,7 @@
       "url": "https://youniwemi.github.io/playwright-director/gallery/first-invoice-social-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-social-demo-poster.webp",
       "duration": "0:24",
-      "durationSeconds": 24.3
+      "durationSeconds": 24.4
     }
   ],
   "https://github.com/Youniwemi/playwright-director/#zooming-on-an-element": [
@@ -46,8 +46,8 @@
       "title": "Zooming on what matters",
       "url": "https://youniwemi.github.io/playwright-director/gallery/zoom-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/zoom-demo-poster.webp",
-      "duration": "0:45",
-      "durationSeconds": 44.9
+      "duration": "0:44",
+      "durationSeconds": 44.2
     }
   ],
   "https://github.com/Youniwemi/playwright-director/#fast-forwarding-long-waits": [
@@ -58,7 +58,7 @@
       "url": "https://youniwemi.github.io/playwright-director/gallery/fast-forward-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/fast-forward-demo-poster.webp",
       "duration": "0:24",
-      "durationSeconds": 24
+      "durationSeconds": 23.8
     }
   ],
   "https://github.com/Youniwemi/playwright-director/#styling": [
@@ -79,8 +79,8 @@
       "title": "Mobile split demo",
       "url": "https://youniwemi.github.io/playwright-director/gallery/mobile-split-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/mobile-split-demo-poster.webp",
-      "duration": "0:17",
-      "durationSeconds": 16.8
+      "duration": "0:16",
+      "durationSeconds": 15.7
     }
   ]
 }

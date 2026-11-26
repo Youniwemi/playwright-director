@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "cursor-move",
+  "title": "Cursor move",
+  "description": "Move to A",
+  "duration": "0:08",
+  "durationSeconds": 8,
+  "slug": "cursor-move",
+  "lang": "en",
+  "langs": [
+    "en"
+  ],
+  "accent": "oklch(42% 0.09 165)",
+  "video": "videos/cursor-move.webm",
+  "poster": "videos/cursor-move-poster.webp",
+  "page": "cursor-move/",
+  "steps": [
+    {
+      "num": 1,
+      "at": 0.02,
+      "title": "Move to A",
+      "key": "Move to A",
+      "text": "Move to A",
+      "image": "videos/cursor-move-step-1.webp"
+    },
+    {
+      "num": 2,
+      "at": 2.97,
+      "title": "Move to B",
+      "key": "Move to B",
+      "text": "Move to B",
+      "image": "videos/cursor-move-step-2.webp"
+    }
+  ]
+}
