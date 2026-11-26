@@ -4,7 +4,7 @@
   "title": "Overlay TR",
   "description": "First step",
   "duration": "0:09",
-  "durationSeconds": 9,
+  "durationSeconds": 8.9,
   "slug": "overlay-tr",
   "lang": "en",
   "langs": [
@@ -25,7 +25,7 @@
     },
     {
       "num": 2,
-      "at": 2.36,
+      "at": 2.33,
       "title": "Second step",
       "key": "Second step",
       "text": "Second step",
