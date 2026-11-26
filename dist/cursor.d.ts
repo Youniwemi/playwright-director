@@ -1,9 +1,13 @@
 import type { Page, Locator } from '@playwright/test';
 export interface CursorOptions {
-    /** Cursor glide duration in ms (CSS transition); 0 = jump */
-    cursorMoveMs: number;
+    /** Cursor glide: fixed ms, `0` = jump, `'auto'` = scales with distance */
+    cursorMoveMs: number | 'auto';
+    /** Peak scale mid-move (grows then settles back); `1` = off */
+    cursorMoveScale?: number;
     pauseBeforeClick: number;
 }
+/** Glide duration: fixed when numeric; `auto` = 0.5 ms/px clamped to 150–600 ms. */
+export declare function cursorMoveDuration(distance: number, opt: number | 'auto'): number;
 export declare class TutorialCursor {
     private page;
     private options;

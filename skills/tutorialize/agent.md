@@ -61,7 +61,7 @@ Follow all rules from `api.md`:
   the 1–3 moments the narration names — a total, a status, a tiny badge, a
   panel filled while zoomed (`storytelling.md` §9, `api.md` §13). Never on
   every step
-- Cursor moves are one CSS transition of `cursorMoveMs` (default 20 ms); never set `mouseSteps` (deprecated, ignored)
+- Cursor moves are one CSS transition of `cursorMoveMs` (default `'auto'`: by distance, 150–600 ms, eased); never set `mouseSteps` (deprecated, ignored)
 - Passwords, API keys and tokens typed with `tutorial.typeBlurred()`
 - Bottom overlay cards (`BL`/`BR`) visible in the recorded video: when the video
   is shorter than the viewport, set `--tutorial-overlay-bottom` (`api.md` §11)

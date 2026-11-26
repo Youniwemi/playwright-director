@@ -179,7 +179,8 @@ export class Tutorial {
 			// Explicit options win over the pace's defaults.
 			stepDelay: options.stepDelay ?? this.paceProfile.stepDelay ?? 500,
 			highlightDuration: options.highlightDuration ?? 800,
-			cursorMoveMs: options.cursorMoveMs ?? this.paceProfile.cursorMoveMs ?? 20,
+			cursorMoveMs: options.cursorMoveMs ?? this.paceProfile.cursorMoveMs ?? 'auto',
+			cursorMoveScale: options.cursorMoveScale ?? 1.8,
 			mouseSteps: options.mouseSteps ?? 25, // deprecated, ignored
 			pauseBeforeClick: options.pauseBeforeClick ?? this.paceProfile.pauseBeforeClick ?? 300,
 			enableVoice: options.enableVoice ?? TUTORIAL_VOICE,
@@ -211,6 +212,7 @@ export class Tutorial {
 
 		this.cursor = new TutorialCursor(page, {
 			cursorMoveMs: this.options.cursorMoveMs,
+			cursorMoveScale: this.options.cursorMoveScale,
 			pauseBeforeClick: this.options.pauseBeforeClick
 		});
 

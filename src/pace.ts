@@ -34,7 +34,7 @@ export interface PaceProfile {
 	/** Hold on the completion screen before the recording ends (ms) */
 	endHold: number;
 	/** Cursor glide ms and pre-click pause; `undefined` = the options */
-	cursorMoveMs?: number;
+	cursorMoveMs?: number | 'auto';
 	pauseBeforeClick?: number;
 	/** Multiplier on `typeSlowly` / `typeBlurred` keystroke delays */
 	typingFactor: number;

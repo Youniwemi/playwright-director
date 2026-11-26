@@ -5,7 +5,8 @@
 ### Changed
 
 - **Cursor moves are one browser round-trip.** `moveTo` used to run `mouseSteps` (25) × (`page.evaluate` + 16 ms wait). Every evaluate is a CDP round-trip; on a loaded machine or busy page each took long, so one move crawled for seconds. Now a single `evaluate` sets a CSS transition (`left`/`top`, ease-out) and the target; the browser animates at its own frame rate.
-- New option **`cursorMoveMs`** (default `20`, `0` = jump): duration of each move. Explicit values win over pace defaults. `pauseBeforeClick` still starts after the move ends.
+- New option **`cursorMoveMs`** (default `'auto'`): `'auto'` scales the glide with distance (0.5 ms/px, clamped 150–600 ms, ease-in-out); a number is a fixed duration, `0` = jump. Explicit values win over pace defaults. `pauseBeforeClick` still starts after the move ends.
+- New option **`cursorMoveScale`** (default `1.8`, `1` = off): the cursor swells to this scale mid-move and settles back, for a bit of drama.
 - **`mouseSteps` is deprecated and ignored.**
 
 ## 0.6.5

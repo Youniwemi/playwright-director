@@ -368,6 +368,14 @@ describe('TutorialCursor', () => {
 		expect(mockPage.mouse.move).toHaveBeenCalledWith(100, 200);
 	});
 
+	it('cursorMoveMs auto scales with distance, clamped to 150-600 ms; numbers are fixed', async () => {
+		const { cursorMoveDuration } = await import('../src/cursor');
+		expect(cursorMoveDuration(10, 'auto')).toBe(150);
+		expect(cursorMoveDuration(500, 'auto')).toBe(250);
+		expect(cursorMoveDuration(5000, 'auto')).toBe(600);
+		expect(cursorMoveDuration(500, 80)).toBe(80);
+	});
+
 	it('moveTo with cursorMoveMs 0 jumps without waiting', async () => {
 		const { TutorialCursor } = await import('../src/cursor');
 		const cursor = new TutorialCursor(mockPage as any, { cursorMoveMs: 0, pauseBeforeClick: 100 });

@@ -2,9 +2,17 @@ import type { Page, Locator } from '@playwright/test';
 import { CURSOR_SVG } from './overlay-html.js';
 
 export interface CursorOptions {
-	/** Cursor glide duration in ms (CSS transition); 0 = jump */
-	cursorMoveMs: number;
+	/** Cursor glide: fixed ms, `0` = jump, `'auto'` = scales with distance */
+	cursorMoveMs: number | 'auto';
+	/** Peak scale mid-move (grows then settles back); `1` = off */
+	cursorMoveScale?: number;
 	pauseBeforeClick: number;
+}
+
+/** Glide duration: fixed when numeric; `auto` = 0.5 ms/px clamped to 150–600 ms. */
+export function cursorMoveDuration(distance: number, opt: number | 'auto'): number {
+	if (opt !== 'auto') return opt;
+	return Math.round(Math.min(600, Math.max(150, distance * 0.5)));
 }
 
 export class TutorialCursor {
@@ -69,11 +77,12 @@ export class TutorialCursor {
 	}
 
 	async moveTo(targetX: number, targetY: number): Promise<void> {
-		const ms = this.options.cursorMoveMs;
+		const ms = cursorMoveDuration(Math.hypot(targetX - this.x, targetY - this.y), this.options.cursorMoveMs);
 
 		// One CDP round-trip per move: the browser animates left/top with a CSS
 		// transition, so a slow page or loaded machine cannot make the cursor crawl.
-		await this.page.evaluate(({ sx, sy, x, y, ms }) => {
+		const scale = this.options.cursorMoveScale ?? 1.8;
+		await this.page.evaluate(({ sx, sy, x, y, ms, scale }) => {
 			const cursor = document.getElementById('tutorial-cursor');
 			if (!cursor) return;
 			if (cursor.style.display !== 'block') {
@@ -84,10 +93,14 @@ export class TutorialCursor {
 				cursor.style.display = 'block';
 				void cursor.offsetWidth; // commit the start position before transitioning
 			}
-			cursor.style.transition = ms > 0 ? `left ${ms}ms ease-out, top ${ms}ms ease-out` : 'none';
+			cursor.style.transition = ms > 0 ? `left ${ms}ms cubic-bezier(.4,0,.2,1), top ${ms}ms cubic-bezier(.4,0,.2,1)` : 'none';
 			cursor.style.left = `${x}px`;
 			cursor.style.top = `${y}px`;
-		}, { sx: this.x, sy: this.y, x: targetX, y: targetY, ms });
+			// Swell mid-flight and settle back; the `scale` property composes with the click keyframes' transform.
+			if (ms > 0 && scale !== 1) {
+				cursor.animate([{ scale: 1 }, { scale, offset: 0.5 }, { scale: 1 }], { duration: ms, easing: 'ease-in-out' });
+			}
+		}, { sx: this.x, sy: this.y, x: targetX, y: targetY, ms, scale });
 
 		if (ms > 0) await this.page.waitForTimeout(ms);
 
