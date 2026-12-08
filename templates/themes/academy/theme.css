@@ -698,6 +698,19 @@ button.ac-chip {
 	min-width: 0;
 }
 
+.ac-chapters-head {
+	margin-block-end: 1.25rem;
+}
+
+.ac-chapters-head h2 {
+	font-size: 1.5rem;
+	margin-block-end: 0.25rem;
+}
+
+.ac-chapters-head p {
+	margin: 0;
+}
+
 /* The player spans the page width; taller than the screen allows, it letterboxes on the dark tray */
 .ac-video-main .video-player {
 	max-height: 78vh;

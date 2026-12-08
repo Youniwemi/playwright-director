@@ -933,7 +933,7 @@ Two themes share the same pages and data. Pick one with `theme` in the config
 | `theme: 'academy'` (default) | `theme: 'classic'` |
 |---|---|
 | ![Académie home](docs/images/theme-academy.png) | ![Classic home](docs/images/theme-classic.png) |
-| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), video pages built as watch pages — `<main>` is the full-width player with its title and description; below it, the steps on one side and the course list + "your turn" call-to-action on the other | Card grid grouped by section, dark mode, a thumbnail carousel per card |
+| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), video pages built as watch pages — `<main>` is the full-width player with its title and description; below it, the steps under a "Chapters" heading (`strings.chaptersTitle` / `chaptersHint`) on one side and the course list + "your turn" call-to-action on the other | Card grid grouped by section, dark mode, a thumbnail carousel per card |
 
 Brand it with the lightest layer that does the job:
 

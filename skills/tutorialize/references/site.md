@@ -193,7 +193,7 @@ npx playwright-director build-site --target public  # no admin tutorials → tut
 | Path | Content |
 |---|---|
 | `index.html`, `<lang>/index.html` | Home per language |
-| `<id>/index.html` | Video page. Académie: a watch page — `<main>` = full-width player + title + description; below, strip + steps (start side) and the course list in an `<aside>` (end side) |
+| `<id>/index.html` | Video page. Académie: a watch page — `<main>` = full-width player + title + description; below, a "Chapters" heading (`strings.chaptersTitle` / `chaptersHint`) + strip + steps (start side) and the course list in an `<aside>` (end side) |
 | `videos/` | Videos, posters, step screenshots |
 | `sitemap.xml`, `robots.txt`, `links.json` | SEO + docs cross-links (full `baseUrl` only) |
 | `embed/*.json`, `widget.js`, `client.js` | In-app help widget + headless data API |
