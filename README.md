@@ -904,6 +904,10 @@ sentence of its narration instead.
 
 ![Académie video page: course button and breadcrumb, full-width player in <main>, then the "Step by step" strip and guide](docs/images/video-page.png)
 
+The course list is a drawer, opened from the button above the player (phones and desktop alike):
+
+![Académie course drawer: sections as accordions, the current video marked](docs/images/course-drawer.png)
+
 Two settings control the guide (`tutorials` block of the config):
 
 | Setting | Values | Effect |
@@ -955,7 +959,11 @@ call-to-action opens the app.
 
 **SEO.** With a full `baseUrl` (`https://…`), every page gets a canonical URL, hreflang alternates and
 Open Graph tags; video pages carry a schema.org `VideoObject` (chapters as `Clip`s, `uploadDate` from the
-recording). The build writes `sitemap.xml`, `robots.txt` (host root only) and `links.json`. A bare-path
+recording). The build writes `sitemap.xml`, `robots.txt` (host root only) and `links.json`. The sitemap
+doubles as a Google video sitemap: each video page with a poster gets a `<video:video>` entry (thumbnail,
+title, description + step titles, file URL, duration, publication date). Académie video pages are laid
+out as watch pages — the player alone in `<main>`, full width, everything else below or in a drawer —
+because Google only indexes a video that is the main content of its page. A bare-path
 `baseUrl` skips the absolute URLs.
 
 The full option reference is [`skills/tutorialize/references/site.md`](skills/tutorialize/references/site.md).
