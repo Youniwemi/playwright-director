@@ -4,7 +4,8 @@
 
 ### Changed
 
-- **Académie video page is laid out as a watch page.** `<main>` now holds only the breadcrumb, the player (full page width, letterboxed past 78vh) and its title, description and links. The thumbnail strip, step guide and prev/next sit below it on the start side, the course list and call-to-action in an `<aside>` on the end side (stacked on phones). Before, the player shared its row with the course sidebar and `<main>` wrapped the whole page. Aim: make the single video the page's unmistakable main content for Google's "video isn't on a watch page" classification — no guarantee, the classifier is opaque. Overrides of `src/theme/VideoPage.astro` or rules on `.ac-video` (no longer a grid — see `.ac-video-body`) need a look.
+- **Académie video page is laid out as a watch page.** `<main>` now holds only a bar (course button + breadcrumb), the player (full page width, letterboxed past 78vh) and its title, description and links. The thumbnail strip, step guide and prev/next sit below it, beside the call-to-action (`<aside>`, only when there is an app link). Before, the player shared its row with the course sidebar and `<main>` wrapped the whole page. Aim: make the single video the page's unmistakable main content for Google's "video isn't on a watch page" classification — no guarantee, the classifier is opaque. Overrides of `src/theme/VideoPage.astro` or rules on `.ac-video` (no longer a grid — see `.ac-video-body`) need a look.
+- **The course list is a drawer**, on phones and desktop alike: a button above the player shows the section and position ("Payroll 1/4") and opens a modal `<dialog>` docked on the start side (Esc, backdrop click or × closes; focus returns to the button). It no longer sits beside the player nor at the bottom of the page on phones.
 - The steps open with a heading, "Step by step — Jump straight to the step you need." (strings `stepsTitle`, `stepsHint`, en/fr/ar, overridable through `strings`).
 
 ## 0.6.7

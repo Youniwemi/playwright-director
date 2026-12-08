@@ -1,6 +1,6 @@
 ---
-// Playlist sidebar: every section as an accordion of thumbnail rows; the current section open with the
-// current video marked, so a reader moves between sections without going back to the home page.
+// Course list (shown in the video page's drawer): every section as an accordion of thumbnail rows; the current
+// section open with the current video marked, so a reader moves between sections without going back home.
 import { videoHref, sections, loc, media, posterOf, sectionStats, type Video } from '../lib/site';
 import { t } from '../i18n';
 
@@ -46,11 +46,3 @@ const { videos, current, lang } = Astro.props;
 	})}
 </nav>
 
-<script>
-	// Bring the current video into view inside the scrolling sidebar (desktop) without moving the page.
-	const nav = document.querySelector<HTMLElement>('.ac-course');
-	const current = nav?.querySelector<HTMLElement>('[aria-current="page"]');
-	if (nav && current && nav.scrollHeight > nav.clientHeight) {
-		nav.scrollTop = current.offsetTop - nav.clientHeight / 3; // .ac-course is positioned: offsetTop is relative to it
-	}
-</script>

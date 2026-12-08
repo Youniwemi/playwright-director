@@ -63,7 +63,7 @@ Most software teams maintain **tests** and **documentation** separately. Tests v
 - **Multi-language** — Full RTL support (Arabic), per-language video filenames, i18n-ready
 - **Playwright Reporter** — Auto-merges audio into video as each tutorial test completes
 - **Gallery site** — `build-site` turns your recordings into a static video gallery with step-by-step guides, ready for any static host
-- **Two site themes** — Académie (editorial: hero, search, sections, course sidebar) or Classic (card grid); design tokens, extra CSS or file overrides for your brand
+- **Two site themes** — Académie (editorial: hero, search, sections, course drawer) or Classic (card grid); design tokens, extra CSS or file overrides for your brand
 - **Public & internal builds** — `build-site --target public` merges a named config override; `tutorials.exclude` leaves whole sections or slug globs out with no trace
 - **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang, canonical and Open Graph tags
 - **App and docs links** — each video links to the matching screen of your app and page of your docs
@@ -902,7 +902,7 @@ video there. A step
 declared with an untranslated key (`tg.open`) is titled with the first
 sentence of its narration instead.
 
-![Académie video page: full-width player in <main>, then the thumbnail strip and step guide beside the course list and call-to-action](docs/images/video-page.png)
+![Académie video page: course button and breadcrumb, full-width player in <main>, then the "Step by step" strip and guide](docs/images/video-page.png)
 
 Two settings control the guide (`tutorials` block of the config):
 
@@ -933,7 +933,7 @@ Two themes share the same pages and data. Pick one with `theme` in the config
 | `theme: 'academy'` (default) | `theme: 'classic'` |
 |---|---|
 | ![Académie home](docs/images/theme-academy.png) | ![Classic home](docs/images/theme-classic.png) |
-| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), video pages built as watch pages — `<main>` is the full-width player with its title and description; below it, the steps under a "Step by step" heading (`strings.stepsTitle` / `stepsHint`) on one side and the course list + "your turn" call-to-action on the other | Card grid grouped by section, dark mode, a thumbnail carousel per card |
+| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), video pages built as watch pages — `<main>` is the full-width player with its title and description; below it, the steps under a "Step by step" heading (`strings.stepsTitle` / `stepsHint`) beside the "your turn" call-to-action; the course list is a drawer opened from a button above the player (section + position, e.g. "Payroll 1/4") | Card grid grouped by section, dark mode, a thumbnail carousel per card |
 
 Brand it with the lightest layer that does the job:
 

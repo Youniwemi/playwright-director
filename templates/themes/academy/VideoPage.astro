@@ -26,6 +26,8 @@ const nextLabel = next && next.category !== video.category ? `${t(L, 'nextSectio
 const prevLabel = prev && prev.category !== video.category ? sectionLabel(prev) : t(L, 'previous');
 // Heading inviting to jump to a step: only when there is something to jump to
 const hasSteps = numbered.some((s) => !s.context) && (steps.strip || steps.layout !== 'none');
+const inSection = list.filter((v) => v.category === video.category);
+const position = inSection.findIndex((v) => v.id === video.id) + 1;
 const ctaHref = config.cta ? appHref(L, video) : undefined;
 ---
 
@@ -33,16 +35,27 @@ const ctaHref = config.cta ? appHref(L, video) : undefined;
 	<slot name="head" slot="head" />
 	<LangSwitch video={video} slot="nav" />
 
-	{/* Watch page: <main> is the player and what names it, full width. Steps and course list are secondary, below. */}
+	{/* Watch page: <main> is the player and what names it, full width. Steps are secondary, below; the course list is a drawer. */}
 	<div class="ac-wrap ac-video">
 		<main class="ac-video-main">
-			<nav class="ac-crumbs" aria-label="breadcrumb">
-				<ol>
-					<li><a href={homeOf(L)}>{t(L, 'home')}</a></li>
-					<li><a href={`${homeOf(L)}#${video.category}`}>{sectionLabel(video)}</a></li>
-					<li aria-current="page">{video.title}</li>
-				</ol>
-			</nav>
+			<div class="ac-video-bar">
+				<button type="button" class="ac-course-toggle" aria-haspopup="dialog" aria-controls="ac-course-drawer" aria-expanded="false">
+					<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+						<rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+						<path d="M9.5 4.5v15" />
+					</svg>
+					<span class="ac-sr">{t(L, 'courseContent')}: </span>
+					<span>{sectionLabel(video)}</span>
+					<span class="ac-muted">{position}/{inSection.length}</span>
+				</button>
+				<nav class="ac-crumbs" aria-label="breadcrumb">
+					<ol>
+						<li><a href={homeOf(L)}>{t(L, 'home')}</a></li>
+						<li><a href={`${homeOf(L)}#${video.category}`}>{sectionLabel(video)}</a></li>
+						<li aria-current="page">{video.title}</li>
+					</ol>
+				</nav>
+			</div>
 
 			<VideoPlayer video={video} />
 
@@ -73,18 +86,44 @@ const ctaHref = config.cta ? appHref(L, video) : undefined;
 				<PrevNext prev={prev} next={next} lang={L} prevLabel={prevLabel} nextLabel={nextLabel} />
 			</div>
 
-			<aside class="ac-aside">
-				<CourseNav videos={list} current={video} lang={L} />
-				{ctaHref && (
+			{ctaHref && (
+				<aside class="ac-aside">
 					<section class="ac-cta">
 						<h2>{t(L, 'ctaTitle')}</h2>
 						<p>{t(L, 'ctaText')}</p>
 						<a class="ac-btn ac-btn-accent" href={ctaHref}>{t(L, 'ctaButton')}</a>
 					</section>
-				)}
-			</aside>
+				</aside>
+			)}
 		</div>
 	</div>
+
+	{/* Course list: a drawer opened from the bar above the player, never part of the page flow */}
+	<dialog id="ac-course-drawer" class="ac-drawer" aria-labelledby="ac-drawer-title">
+		<div class="ac-drawer-head">
+			<h2 id="ac-drawer-title">{t(L, 'courseContent')}</h2>
+			<button type="button" class="ac-drawer-close" aria-label={t(L, 'close')}>×</button>
+		</div>
+		<CourseNav videos={list} current={video} lang={L} />
+	</dialog>
+
+	<script>
+		const drawer = document.getElementById('ac-course-drawer') as HTMLDialogElement | null;
+		const toggle = document.querySelector<HTMLButtonElement>('.ac-course-toggle');
+		if (drawer && toggle) {
+			toggle.addEventListener('click', () => {
+				drawer.showModal();
+				toggle.setAttribute('aria-expanded', 'true');
+				// Scroll the drawer itself: scrollIntoView would also scroll the page while the drawer slides in from off-screen
+				const current = drawer.querySelector('[aria-current="page"]');
+				if (current) drawer.scrollTop += current.getBoundingClientRect().top - drawer.getBoundingClientRect().top - drawer.clientHeight / 3;
+			});
+			drawer.querySelector('.ac-drawer-close')?.addEventListener('click', () => drawer.close());
+			// A click on the dialog element itself is a click on the backdrop
+			drawer.addEventListener('click', (e) => e.target === drawer && drawer.close());
+			drawer.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+		}
+	</script>
 
 	{(steps.strip || steps.layout === 'cards') && <Lightbox />}
 </Layout>

@@ -668,7 +668,7 @@ button.ac-chip {
 	padding-block: 2rem 6rem;
 }
 
-/* Below the player: steps on the start side, course list on the end side */
+/* Below the player: steps on the start side, call-to-action on the end side */
 .ac-video-body {
 	display: grid;
 	gap: 3rem;
@@ -685,12 +685,127 @@ button.ac-chip {
 		position: sticky;
 		top: 6rem;
 	}
+}
 
-	.ac-course {
-		max-height: 70vh;
-		overflow-y: auto;
-		scrollbar-width: thin;
+/* Bar above the player: course drawer button, then the breadcrumb */
+.ac-video-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
+	margin-block-end: 1.25rem;
+}
+
+.ac-video-bar .ac-crumbs ol {
+	margin: 0;
+}
+
+.ac-course-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0.4rem 0.9rem;
+	border: 1px solid var(--pd-border);
+	border-radius: 999px;
+	background: var(--pd-surface);
+	color: var(--pd-text);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.3s var(--ac-ease);
+}
+
+.ac-course-toggle:hover {
+	background: var(--ac-muted-bg);
+}
+
+.ac-course-toggle .ac-muted {
+	font-weight: 400;
+}
+
+/* Course drawer: a modal dialog docked on the start side */
+.ac-drawer {
+	position: fixed;
+	inset-block: 0;
+	inset-inline: 0 auto;
+	width: min(24rem, 90vw);
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-inline-end: 1px solid var(--pd-border);
+	background: var(--pd-surface);
+	color: var(--pd-text);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	translate: -100% 0;
+	transition: translate 0.35s var(--ac-ease), overlay 0.35s allow-discrete, display 0.35s allow-discrete;
+}
+
+[dir='rtl'] .ac-drawer {
+	translate: 100% 0;
+}
+
+.ac-drawer[open] {
+	translate: 0 0;
+}
+
+@starting-style {
+	.ac-drawer[open] {
+		translate: -100% 0;
 	}
+
+	[dir='rtl'] .ac-drawer[open] {
+		translate: 100% 0;
+	}
+}
+
+.ac-drawer::backdrop {
+	background: oklch(22% 0.03 160 / 0.5);
+}
+
+.ac-drawer-head {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.75rem 1rem 0.75rem 1.5rem;
+	border-bottom: 1px solid var(--pd-border);
+	background: var(--pd-surface);
+}
+
+.ac-drawer-head h2 {
+	font-size: 1.25rem;
+	margin: 0;
+}
+
+.ac-drawer-close {
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ac-drawer-close:hover {
+	background: var(--ac-muted-bg);
+}
+
+.ac-drawer .ac-course {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
 }
 
 .ac-video-main,

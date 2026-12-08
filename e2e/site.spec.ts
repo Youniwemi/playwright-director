@@ -125,24 +125,36 @@ for (const theme of THEMES) {
 	});
 }
 
-test('academy video page is a watch page: <main> holds only the full-width player block, steps and course list sit below', async ({ page }) => {
+test('academy video page is a watch page: <main> holds only the full-width player block, steps below, course list in a drawer', async ({ page }) => {
 	await page.setViewportSize({ width: 1280, height: 800 });
 	await page.goto(origins.academy + 'look.fr/');
 	await expect(page.locator('main')).toHaveCount(1);
 	await expect(page.locator('main #tutorial-video, main h1')).toHaveCount(2);
-	await expect(page.locator('main aside, main .steps-text, main .step-strip')).toHaveCount(0);
+	await expect(page.locator('main .ac-course, main .steps-text, main .step-strip')).toHaveCount(0);
 	// The steps open with a heading inviting to jump to a step; it names the section
 	await expect(page.getByRole('region', { name: 'Étape par étape' }).locator('.step-time')).toHaveCount(2);
 	await expect(page.locator('.ac-steps-head p')).toHaveText('Allez directement à l’étape qui vous intéresse.');
 	const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
-	const [main, video, steps, aside] = [await box('main'), await box('#tutorial-video'), await box('.ac-video-steps'), await box('.ac-aside')];
+	const [main, video, steps] = [await box('main'), await box('#tutorial-video'), await box('.ac-video-steps')];
 	expect(video.width).toBeGreaterThan(main.width - 2);
 	expect(steps.y).toBeGreaterThanOrEqual(main.y + main.height);
-	expect(aside.y).toBeGreaterThanOrEqual(main.y + main.height);
-	// Side by side on desktop (steps first), stacked on phones
-	expect(Math.abs(aside.y - steps.y)).toBeLessThan(2);
-	await page.setViewportSize({ width: 375, height: 800 });
-	expect((await box('.ac-aside')).y).toBeGreaterThan((await box('.ac-video-steps')).y);
+
+	// Course list: out of the page until its button opens the drawer; Esc closes and restores the button state
+	for (const width of [1280, 375]) {
+		await page.setViewportSize({ width, height: 800 });
+		const toggle = page.locator('.ac-course-toggle');
+		await expect(page.locator('.ac-course')).toBeHidden();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+		await toggle.click();
+		await expect(page.getByRole('dialog', { name: 'Contenu du parcours' }).locator('a[aria-current="page"]')).toBeVisible();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+		expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
+		const { violations } = await new AxeBuilder({ page }).include('#ac-course-drawer').analyze();
+		expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target + ' ' + n.failureSummary).join(' | ')}`)).toEqual([]);
+		await page.keyboard.press('Escape');
+		await expect(page.locator('.ac-course')).toBeHidden();
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+	}
 });
 
 test('academy search filters the cards and shows the empty state', async ({ page }) => {

@@ -83,7 +83,7 @@ Follow all rules from `api.md`:
   in a `targets.public` entry (`build-site --target public`) — never by deleting
   the section from `categories`, which still publishes them (`site.md` §7b)
 - Académie video pages are watch pages: `<main>` is the full-width player with
-  its title and description, steps and course list below — keep that order in
+  its title and description, steps below, course list in a drawer — keep that in
   any `overrides` of `VideoPage.astro` (Google indexes a video only when it is
   the page's main content)
 
