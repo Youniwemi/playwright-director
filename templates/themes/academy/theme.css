@@ -665,13 +665,17 @@ button.ac-chip {
 
 /* ── Video page ───────────────────────────────────────────────── */
 .ac-video {
-	display: grid;
-	gap: 3rem;
 	padding-block: 2rem 6rem;
 }
 
+/* Below the player: steps on the start side, course list on the end side */
+.ac-video-body {
+	display: grid;
+	gap: 3rem;
+}
+
 @media (min-width: 64rem) {
-	.ac-video {
+	.ac-video-body {
 		grid-template-columns: minmax(0, 1fr) 340px;
 		gap: 2.5rem;
 		align-items: start;
@@ -689,8 +693,14 @@ button.ac-chip {
 	}
 }
 
-.ac-video-main {
+.ac-video-main,
+.ac-video-steps {
 	min-width: 0;
+}
+
+/* The player spans the page width; taller than the screen allows, it letterboxes on the dark tray */
+.ac-video-main .video-player {
+	max-height: 78vh;
 }
 
 /* Player framed like the model: dark tray, 1px border, 20px corners */

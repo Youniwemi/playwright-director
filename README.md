@@ -902,7 +902,7 @@ video there. A step
 declared with an untranslated key (`tg.open`) is titled with the first
 sentence of its narration instead.
 
-![Académie video page: player, course sidebar, call-to-action, thumbnail strip and step guide](docs/images/video-page.png)
+![Académie video page: full-width player in <main>, then the thumbnail strip and step guide beside the course list and call-to-action](docs/images/video-page.png)
 
 Two settings control the guide (`tutorials` block of the config):
 
@@ -933,7 +933,7 @@ Two themes share the same pages and data. Pick one with `theme` in the config
 | `theme: 'academy'` (default) | `theme: 'classic'` |
 |---|---|
 | ![Académie home](docs/images/theme-academy.png) | ![Classic home](docs/images/theme-classic.png) |
-| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), a course sidebar and a "your turn" call-to-action on video pages | Card grid grouped by section, dark mode, a thumbnail carousel per card |
+| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), video pages built as watch pages — `<main>` is the full-width player with its title and description; below it, the steps on one side and the course list + "your turn" call-to-action on the other | Card grid grouped by section, dark mode, a thumbnail carousel per card |
 
 Brand it with the lightest layer that does the job:
 

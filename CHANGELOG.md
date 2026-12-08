@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.8
+
+### Changed
+
+- **Académie video page is laid out as a watch page.** `<main>` now holds only the breadcrumb, the player (full page width, letterboxed past 78vh) and its title, description and links. The thumbnail strip, step guide and prev/next sit below it on the start side, the course list and call-to-action in an `<aside>` on the end side (stacked on phones). Before, the player shared its row with the course sidebar and `<main>` wrapped the whole page. Aim: make the single video the page's unmistakable main content for Google's "video isn't on a watch page" classification — no guarantee, the classifier is opaque. Overrides of `src/theme/VideoPage.astro` or rules on `.ac-video` (no longer a grid — see `.ac-video-body`) need a look.
+
 ## 0.6.7
 
 ### Changed

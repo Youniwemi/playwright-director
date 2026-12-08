@@ -125,6 +125,23 @@ for (const theme of THEMES) {
 	});
 }
 
+test('academy video page is a watch page: <main> holds only the full-width player block, steps and course list sit below', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await page.goto(origins.academy + 'look.fr/');
+	await expect(page.locator('main')).toHaveCount(1);
+	await expect(page.locator('main #tutorial-video, main h1')).toHaveCount(2);
+	await expect(page.locator('main aside, main .steps-text, main .step-strip')).toHaveCount(0);
+	const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
+	const [main, video, steps, aside] = [await box('main'), await box('#tutorial-video'), await box('.ac-video-steps'), await box('.ac-aside')];
+	expect(video.width).toBeGreaterThan(main.width - 2);
+	expect(steps.y).toBeGreaterThanOrEqual(main.y + main.height);
+	expect(aside.y).toBeGreaterThanOrEqual(main.y + main.height);
+	// Side by side on desktop (steps first), stacked on phones
+	expect(Math.abs(aside.y - steps.y)).toBeLessThan(2);
+	await page.setViewportSize({ width: 375, height: 800 });
+	expect((await box('.ac-aside')).y).toBeGreaterThan((await box('.ac-video-steps')).y);
+});
+
 test('academy search filters the cards and shows the empty state', async ({ page }) => {
 	await page.goto(origins.academy);
 	const search = page.locator('#ac-search-input');

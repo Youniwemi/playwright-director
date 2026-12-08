@@ -27,12 +27,13 @@ const prevLabel = prev && prev.category !== video.category ? sectionLabel(prev) 
 const ctaHref = config.cta ? appHref(L, video) : undefined;
 ---
 
-<Layout title={video.title} description={video.description} lang={L} seo={videoSeo(video)}>
+<Layout title={video.title} description={video.description} lang={L} seo={videoSeo(video)} main={false}>
 	<slot name="head" slot="head" />
 	<LangSwitch video={video} slot="nav" />
 
+	{/* Watch page: <main> is the player and what names it, full width. Steps and course list are secondary, below. */}
 	<div class="ac-wrap ac-video">
-		<div class="ac-video-main">
+		<main class="ac-video-main">
 			<nav class="ac-crumbs" aria-label="breadcrumb">
 				<ol>
 					<li><a href={homeOf(L)}>{t(L, 'home')}</a></li>
@@ -53,22 +54,28 @@ const ctaHref = config.cta ? appHref(L, video) : undefined;
 				{video.description && <p class="ac-lead">{video.description}</p>}
 				<VideoLinks video={video} />
 			</div>
+		</main>
 
-			{steps.strip && <StepStrip steps={numbered} lang={L} />}
-			<StepGuide steps={numbered} layout={steps.layout} lang={L} />
-			<PrevNext prev={prev} next={next} lang={L} prevLabel={prevLabel} nextLabel={nextLabel} />
-		</div>
-
-		<aside class="ac-aside">
-			<CourseNav videos={list} current={video} lang={L} />
-			{ctaHref && (
-				<section class="ac-cta">
-					<h2>{t(L, 'ctaTitle')}</h2>
-					<p>{t(L, 'ctaText')}</p>
-					<a class="ac-btn ac-btn-accent" href={ctaHref}>{t(L, 'ctaButton')}</a>
+		<div class="ac-video-body">
+			<div class="ac-video-steps">
+				<section aria-label={t(L, 'steps')}>
+					{steps.strip && <StepStrip steps={numbered} lang={L} />}
+					<StepGuide steps={numbered} layout={steps.layout} lang={L} />
 				</section>
-			)}
-		</aside>
+				<PrevNext prev={prev} next={next} lang={L} prevLabel={prevLabel} nextLabel={nextLabel} />
+			</div>
+
+			<aside class="ac-aside">
+				<CourseNav videos={list} current={video} lang={L} />
+				{ctaHref && (
+					<section class="ac-cta">
+						<h2>{t(L, 'ctaTitle')}</h2>
+						<p>{t(L, 'ctaText')}</p>
+						<a class="ac-btn ac-btn-accent" href={ctaHref}>{t(L, 'ctaButton')}</a>
+					</section>
+				)}
+			</aside>
+		</div>
 	</div>
 
 	{(steps.strip || steps.layout === 'cards') && <Lightbox />}
