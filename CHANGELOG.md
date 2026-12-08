@@ -2,6 +2,11 @@
 
 ## 0.6.8
 
+### Added
+
+- **Video sitemap.** `sitemap.xml` now carries a Google `<video:video>` entry for every video page that has a poster: thumbnail, title, description (followed by the step titles), video file URL, duration and publication date. Nothing to configure; needs a full `baseUrl` like the rest of the SEO output.
+- Demo gallery: a tour of the Académie site filmed on the site itself, desktop and mobile (`e2e/zz-academy-tour.spec.ts`).
+
 ### Changed
 
 - **Académie video page is laid out as a watch page.** `<main>` now holds only a bar (course button + breadcrumb), the player (full page width, letterboxed past 78vh) and its title, description and links. The thumbnail strip, step guide and prev/next sit below it, beside the call-to-action (`<aside>`, only when there is an app link). Before, the player shared its row with the course sidebar and `<main>` wrapped the whole page. Aim: make the single video the page's unmistakable main content for Google's "video isn't on a watch page" classification — no guarantee, the classifier is opaque. Overrides of `src/theme/VideoPage.astro` or rules on `.ac-video` (no longer a grid — see `.ac-video-body`) need a look.

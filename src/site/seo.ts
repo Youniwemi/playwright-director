@@ -57,13 +57,33 @@ export function videoJsonLd(v: VideoManifestEntry, site: string): Record<string,
 	};
 }
 
-/** Home pages (one per language) + every video page, each with its language alternates */
+/** Google video sitemap entry of a video page; needs a thumbnail, so a video without poster gets none */
+function videoSitemapTag(v: VideoManifestEntry, site: string): string {
+	const poster = posterOf(v);
+	if (!poster) return '';
+	// The steps are the only place the video sitemap format has for what the video shows: append their titles
+	const stepTitles = (v.stepsDetail ?? []).filter((s) => !s.context && s.title).map((s) => s.title);
+	const description = [v.description || v.title, stepTitles.join(' · ')].filter(Boolean).join(' — ').slice(0, 2048);
+	const duration = Math.min(Math.max(Math.round(v.durationSeconds || 0), 0), 28800);
+	return [
+		'\n    <video:video>',
+		`      <video:thumbnail_loc>${xml(`${site}videos/${poster}`)}</video:thumbnail_loc>`,
+		`      <video:title>${xml(v.title)}</video:title>`,
+		`      <video:description>${xml(description)}</video:description>`,
+		`      <video:content_loc>${xml(`${site}videos/${v.file}`)}</video:content_loc>`,
+		...(duration ? [`      <video:duration>${duration}</video:duration>`] : []),
+		...(v.uploadDate ? [`      <video:publication_date>${v.uploadDate}T00:00:00+00:00</video:publication_date>`] : []),
+		'    </video:video>'
+	].join('\n');
+}
+
+/** Home pages (one per language) + every video page, each with its language alternates and its `<video:video>` entry */
 export function buildSitemap(manifest: VideoManifest, site: string, defaultLang: string): string {
 	const langs = [...new Set(manifest.videos.map((v) => v.lang).filter(Boolean))] as string[];
 	const homeLangs = langs.length > 1 ? langs : [];
 	const alt = (lang: string, href: string) => `\n    <xhtml:link rel="alternate" hreflang="${xml(lang)}" href="${xml(href)}"/>`;
-	const entry = (loc: string, alternates: string, lastmod?: string) =>
-		`  <url>\n    <loc>${xml(loc)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}${alternates}\n  </url>`;
+	const entry = (loc: string, alternates: string, lastmod?: string, video = '') =>
+		`  <url>\n    <loc>${xml(loc)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}${alternates}${video}\n  </url>`;
 
 	const urls: string[] = [];
 	const homeAlternates = homeLangs.map((l) => alt(l, homeUrl(site, l, defaultLang))).join('');
@@ -71,9 +91,9 @@ export function buildSitemap(manifest: VideoManifest, site: string, defaultLang:
 	for (const v of manifest.videos) {
 		const translations = manifest.videos.filter((o) => (o.slug ?? o.id) === (v.slug ?? v.id) && (o.variant ?? '') === (v.variant ?? '') && o.lang);
 		const alternates = translations.length > 1 ? translations.map((o) => alt(o.lang!, pageUrl(site, o))).join('') : '';
-		urls.push(entry(pageUrl(site, v), alternates, v.dateModified ?? v.uploadDate));
+		urls.push(entry(pageUrl(site, v), alternates, v.dateModified ?? v.uploadDate, videoSitemapTag(v, site)));
 	}
-	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+	return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 export function buildRobots(site: string): string {

@@ -48,6 +48,10 @@ jobs:
       - name: Record tutorial videos
         run: npm run test:e2e:video
 
+      # Phone cut of the gallery tour: it films a gallery built from the recordings above
+      - name: Record the gallery tour (mobile variant)
+        run: TUTORIAL_MODE=true TUTORIAL_VARIANT=mobile npx playwright test e2e/zz-academy-tour.spec.ts
+
       - name: Build gallery
         run: node dist/init.js build-site -y
 

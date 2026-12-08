@@ -75,6 +75,31 @@ describe('seo helpers', () => {
 		expect(buildRobots('https://x.dev/')).toBe('User-agent: *\nAllow: /\nSitemap: https://x.dev/sitemap.xml\n');
 	});
 
+	it('adds a Google video entry to each video page of the sitemap', () => {
+		const manifest: VideoManifest = {
+			categories: {},
+			videos: [video('demo', 'fr', { title: 'Paie & CNSS' }), video('bare', 'fr', { stepsDetail: [], poster: undefined })],
+			ui: { heroTitle: '', heroSubtitle: '' }
+		};
+		const xml = buildSitemap(manifest, SITE, 'fr');
+		expect(xml).toContain('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
+		expect(xml).toContain(
+			[
+				'    <video:video>',
+				`      <video:thumbnail_loc>${SITE}videos/demo-step-1.webp</video:thumbnail_loc>`,
+				'      <video:title>Paie &amp; CNSS</video:title>',
+				'      <video:description>Intro. — Open · Save</video:description>',
+				`      <video:content_loc>${SITE}videos/demo.webm</video:content_loc>`,
+				'      <video:duration>90</video:duration>',
+				'      <video:publication_date>2026-08-01T00:00:00+00:00</video:publication_date>',
+				'    </video:video>\n  </url>'
+			].join('\n')
+		);
+		// No thumbnail, no video entry (Google requires one); home pages never get one
+		expect(xml.match(/<video:video>/g)).toHaveLength(1);
+		expect(xml).toContain(`<loc>${SITE}bare/</loc>`);
+	});
+
 	it('maps docs URLs to the tutorials linking to them', () => {
 		const docs = 'https://docs.example.com/invoices/';
 		const manifest: VideoManifest = { categories: {}, videos: [video('demo', 'fr', { links: { docs } }), video('other', 'fr')], ui: { heroTitle: '', heroSubtitle: '' } };

@@ -65,7 +65,7 @@ Most software teams maintain **tests** and **documentation** separately. Tests v
 - **Gallery site** — `build-site` turns your recordings into a static video gallery with step-by-step guides, ready for any static host
 - **Two site themes** — Académie (editorial: hero, search, sections, course drawer) or Classic (card grid); design tokens, extra CSS or file overrides for your brand
 - **Public & internal builds** — `build-site --target public` merges a named config override; `tutorials.exclude` leaves whole sections or slug globs out with no trace
-- **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang, canonical and Open Graph tags
+- **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang and Google video entries, canonical and Open Graph tags
 - **App and docs links** — each video links to the matching screen of your app and page of your docs
 - **In-app help widget** — the published gallery serves a `widget.js`: one `data-tutorial` attribute opens any tutorial as an overlay inside your own app
 - **Zero runtime overhead** — All tutorial logic is no-op when `TUTORIAL_MODE` is not set
@@ -878,7 +878,7 @@ tutorial-site-dist/          # Static site output (configurable)
 ├── embed/                   # Widget data
 │   ├── {video-slug}.json    # One payload per tutorial: video, description, steps
 │   └── index.json           # All available slugs (discovery/debugging)
-├── sitemap.xml              # Full baseUrl only: every page with its hreflang alternates
+├── sitemap.xml              # Full baseUrl only: every page with its hreflang alternates + a <video:video> entry per video page
 ├── robots.txt               # Full baseUrl at the host root only
 ├── links.json               # Docs URL → tutorials that link to it (show "watch the video" in your docs)
 └── videos/                  # Copied from tutorials/videos/

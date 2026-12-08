@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { createServer, type Server } from 'http';
+import type { Server } from 'http';
 import { execFileSync } from 'child_process';
-import { copyFileSync, createReadStream, existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'fs';
-import { extname, join } from 'path';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { join } from 'path';
 import { tmpdir } from 'os';
 import { buildSite } from '../src/site/build-site.js';
+import { serveStatic } from './static-server.js';
 
 /**
  * The built gallery, both themes, fr + ar: layout at phone and desktop width, search,
@@ -16,27 +17,11 @@ let root: string;
 const servers: Server[] = [];
 const origins: Record<string, string> = {};
 
-const TYPES: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webm': 'video/webm', '.webp': 'image/webp', '.xml': 'application/xml' };
-
-/** Static server with Range support: the video page seeks only on a host that answers Range requests */
-function serve(dir: string): Promise<string> {
-	const server = createServer((req, res) => {
-		let file = join(dir, decodeURIComponent(new URL(req.url!, 'http://x').pathname));
-		if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-		if (!existsSync(file)) return res.writeHead(404).end();
-		const size = statSync(file).size;
-		const headers = { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'accept-ranges': 'bytes' };
-		const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range ?? '');
-		if (!range) return createReadStream(file).pipe(res.writeHead(200, { ...headers, 'content-length': size }));
-		const start = Number(range[1] || 0);
-		const end = range[2] ? Number(range[2]) : size - 1;
-		createReadStream(file, { start, end }).pipe(
-			res.writeHead(206, { ...headers, 'content-range': `bytes ${start}-${end}/${size}`, 'content-length': end - start + 1 })
-		);
-	});
+const serve = async (dir: string) => {
+	const { origin, server } = await serveStatic(dir);
 	servers.push(server);
-	return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${(server.address() as { port: number }).port}/`)));
-}
+	return origin;
+};
 
 test.beforeAll(async () => {
 	test.setTimeout(240_000);
