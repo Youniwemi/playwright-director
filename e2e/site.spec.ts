@@ -131,9 +131,9 @@ test('academy video page is a watch page: <main> holds only the full-width playe
 	await expect(page.locator('main')).toHaveCount(1);
 	await expect(page.locator('main #tutorial-video, main h1')).toHaveCount(2);
 	await expect(page.locator('main aside, main .steps-text, main .step-strip')).toHaveCount(0);
-	// The steps open with a heading inviting to jump to a chapter; it names the section
-	await expect(page.getByRole('region', { name: 'Chapitres' }).locator('.step-time')).toHaveCount(2);
-	await expect(page.locator('.ac-chapters-head p')).toHaveText('Allez directement à l’étape qui vous intéresse.');
+	// The steps open with a heading inviting to jump to a step; it names the section
+	await expect(page.getByRole('region', { name: 'Étape par étape' }).locator('.step-time')).toHaveCount(2);
+	await expect(page.locator('.ac-steps-head p')).toHaveText('Allez directement à l’étape qui vous intéresse.');
 	const box = async (sel: string) => (await page.locator(sel).boundingBox())!;
 	const [main, video, steps, aside] = [await box('main'), await box('#tutorial-video'), await box('.ac-video-steps'), await box('.ac-aside')];
 	expect(video.width).toBeGreaterThan(main.width - 2);

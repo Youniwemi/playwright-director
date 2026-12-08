@@ -698,16 +698,16 @@ button.ac-chip {
 	min-width: 0;
 }
 
-.ac-chapters-head {
+.ac-steps-head {
 	margin-block-end: 1.25rem;
 }
 
-.ac-chapters-head h2 {
+.ac-steps-head h2 {
 	font-size: 1.5rem;
 	margin-block-end: 0.25rem;
 }
 
-.ac-chapters-head p {
+.ac-steps-head p {
 	margin: 0;
 }
 

@@ -11,8 +11,8 @@ export interface UiStrings {
     step: string;
     steps: string;
     /** Heading + hint above the step guide of the Académie video page */
-    chaptersTitle: string;
-    chaptersHint: string;
+    stepsTitle: string;
+    stepsHint: string;
     playFrom: string;
     enlarge: string;
     previous: string;

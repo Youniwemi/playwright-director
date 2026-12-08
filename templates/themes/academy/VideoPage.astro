@@ -24,7 +24,7 @@ const { prev, next } = neighbours(list, video);
 const sectionLabel = (v: Video) => loc(manifest.categories[v.category]?.label, L);
 const nextLabel = next && next.category !== video.category ? `${t(L, 'nextSection')} · ${sectionLabel(next)}` : t(L, 'next');
 const prevLabel = prev && prev.category !== video.category ? sectionLabel(prev) : t(L, 'previous');
-// Heading inviting to jump to a chapter: only when there is something to jump to
+// Heading inviting to jump to a step: only when there is something to jump to
 const hasSteps = numbered.some((s) => !s.context) && (steps.strip || steps.layout !== 'none');
 const ctaHref = config.cta ? appHref(L, video) : undefined;
 ---
@@ -60,11 +60,11 @@ const ctaHref = config.cta ? appHref(L, video) : undefined;
 
 		<div class="ac-video-body">
 			<div class="ac-video-steps">
-				<section aria-labelledby={hasSteps ? 'ac-chapters-title' : undefined} aria-label={hasSteps ? undefined : t(L, 'steps')}>
+				<section aria-labelledby={hasSteps ? 'ac-steps-title' : undefined} aria-label={hasSteps ? undefined : t(L, 'steps')}>
 					{hasSteps && (
-						<header class="ac-chapters-head">
-							<h2 id="ac-chapters-title">{t(L, 'chaptersTitle')}</h2>
-							<p class="ac-muted">{t(L, 'chaptersHint')}</p>
+						<header class="ac-steps-head">
+							<h2 id="ac-steps-title">{t(L, 'stepsTitle')}</h2>
+							<p class="ac-muted">{t(L, 'stepsHint')}</p>
 						</header>
 					)}
 					{steps.strip && <StepStrip steps={numbered} lang={L} />}
