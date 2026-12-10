@@ -63,9 +63,9 @@ Most software teams maintain **tests** and **documentation** separately. Tests v
 - **Multi-language** — Full RTL support (Arabic), per-language video filenames, i18n-ready
 - **Playwright Reporter** — Auto-merges audio into video as each tutorial test completes
 - **Gallery site** — `build-site` turns your recordings into a static video gallery with step-by-step guides, ready for any static host
-- **Two site themes** — Académie (editorial: hero, search, sections, course sidebar) or Classic (card grid); design tokens, extra CSS or file overrides for your brand
+- **Two site themes** — Académie (editorial: hero, search, sections, course drawer) or Classic (card grid); design tokens, extra CSS or file overrides for your brand
 - **Public & internal builds** — `build-site --target public` merges a named config override; `tutorials.exclude` leaves whole sections or slug globs out with no trace
-- **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang, canonical and Open Graph tags
+- **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang and Google video entries, canonical and Open Graph tags
 - **App and docs links** — each video links to the matching screen of your app and page of your docs
 - **In-app help widget** — the published gallery serves a `widget.js`: one `data-tutorial` attribute opens any tutorial as an overlay inside your own app
 - **Zero runtime overhead** — All tutorial logic is no-op when `TUTORIAL_MODE` is not set
@@ -878,7 +878,7 @@ tutorial-site-dist/          # Static site output (configurable)
 ├── embed/                   # Widget data
 │   ├── {video-slug}.json    # One payload per tutorial: video, description, steps
 │   └── index.json           # All available slugs (discovery/debugging)
-├── sitemap.xml              # Full baseUrl only: every page with its hreflang alternates
+├── sitemap.xml              # Full baseUrl only: every page with its hreflang alternates + a <video:video> entry per video page
 ├── robots.txt               # Full baseUrl at the host root only
 ├── links.json               # Docs URL → tutorials that link to it (show "watch the video" in your docs)
 └── videos/                  # Copied from tutorials/videos/
@@ -902,7 +902,11 @@ video there. A step
 declared with an untranslated key (`tg.open`) is titled with the first
 sentence of its narration instead.
 
-![Académie video page: player, course sidebar, call-to-action, thumbnail strip and step guide](docs/images/video-page.png)
+![Académie video page: course button and breadcrumb, full-width player in <main>, then the "Step by step" strip and guide](docs/images/video-page.png)
+
+The course list is a drawer, opened from the button above the player (phones and desktop alike):
+
+![Académie course drawer: sections as accordions, the current video marked](docs/images/course-drawer.png)
 
 Two settings control the guide (`tutorials` block of the config):
 
@@ -933,7 +937,7 @@ Two themes share the same pages and data. Pick one with `theme` in the config
 | `theme: 'academy'` (default) | `theme: 'classic'` |
 |---|---|
 | ![Académie home](docs/images/theme-academy.png) | ![Classic home](docs/images/theme-classic.png) |
-| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), a course sidebar and a "your turn" call-to-action on video pages | Card grid grouped by section, dark mode, a thumbnail carousel per card |
+| Hero with search and role chips (`tutorials.roles` — a click shows only that profile's sections), a featured "start here" video, a side table of contents, numbered cards (thumbnail = quick view, title = page), video pages built as watch pages — `<main>` is the full-width player with its title and description; below it, the steps under a "Step by step" heading (`strings.stepsTitle` / `stepsHint`) beside the "your turn" call-to-action; the course list is a drawer opened from a button above the player (section + position, e.g. "Payroll 1/4") | Card grid grouped by section, dark mode, a thumbnail carousel per card |
 
 Brand it with the lightest layer that does the job:
 
@@ -955,7 +959,11 @@ call-to-action opens the app.
 
 **SEO.** With a full `baseUrl` (`https://…`), every page gets a canonical URL, hreflang alternates and
 Open Graph tags; video pages carry a schema.org `VideoObject` (chapters as `Clip`s, `uploadDate` from the
-recording). The build writes `sitemap.xml`, `robots.txt` (host root only) and `links.json`. A bare-path
+recording). The build writes `sitemap.xml`, `robots.txt` (host root only) and `links.json`. The sitemap
+doubles as a Google video sitemap: each video page with a poster gets a `<video:video>` entry (thumbnail,
+title, description + step titles, file URL, duration, publication date). Académie video pages are laid
+out as watch pages — the player alone in `<main>`, full width, everything else below or in a drawer —
+because Google only indexes a video that is the main content of its page. A bare-path
 `baseUrl` skips the absolute URLs.
 
 The full option reference is [`skills/tutorialize/references/site.md`](skills/tutorialize/references/site.md).

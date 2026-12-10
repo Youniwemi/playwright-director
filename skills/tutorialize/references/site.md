@@ -30,7 +30,7 @@ export default {
 |---|---|---|
 | `title` | *required* | Header + `<title>` |
 | `logo` | — | Image path, copied to the site |
-| `theme` | `'academy'` | `'academy'` (editorial: hero, sections, course sidebar) or `'classic'` (card carousel) |
+| `theme` | `'academy'` | `'academy'` (editorial: hero, sections, course drawer) or `'classic'` (card carousel) |
 | `tokens` | theme values | Design tokens → CSS variables (§4). Unknown names fail the build |
 | `googleFonts` | theme fonts | `['Manrope:wght@400;600']`; `false` = load none |
 | `css` | — | Extra stylesheet, loaded after the theme |
@@ -193,9 +193,9 @@ npx playwright-director build-site --target public  # no admin tutorials → tut
 | Path | Content |
 |---|---|
 | `index.html`, `<lang>/index.html` | Home per language |
-| `<id>/index.html` | Video page (player + chapters, steps, prev/next, course sidebar) |
+| `<id>/index.html` | Video page. Académie: a watch page — `<main>` = course button + breadcrumb, full-width player, title, description; below, a "Step by step" heading (`strings.stepsTitle` / `stepsHint`) + strip + steps, call-to-action in an `<aside>`; the course list is a modal drawer (`<dialog>`) opened by the button, never in the page flow |
 | `videos/` | Videos, posters, step screenshots |
-| `sitemap.xml`, `robots.txt`, `links.json` | SEO + docs cross-links (full `baseUrl` only) |
+| `sitemap.xml`, `robots.txt`, `links.json` | SEO + docs cross-links (full `baseUrl` only). The sitemap is also a Google video sitemap: each video page with a poster carries `<video:video>` (thumbnail, title, description + step titles, file URL, duration, publication date) |
 | `embed/*.json`, `widget.js`, `client.js` | In-app help widget + headless data API |
 | `_headers` | CORS + cache rules (Cloudflare Pages / Netlify) |
 

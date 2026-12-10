@@ -10,6 +10,9 @@ export interface UiStrings {
 	videoTutorials: string;
 	step: string;
 	steps: string;
+	/** Heading + hint above the step guide of the Académie video page */
+	stepsTitle: string;
+	stepsHint: string;
 	playFrom: string;
 	enlarge: string;
 	previous: string;
@@ -58,6 +61,8 @@ export const STRINGS: Record<string, UiStrings> = {
 		videoTutorials: 'Video tutorials',
 		step: 'Step {n}',
 		steps: 'Steps',
+		stepsTitle: 'Step by step',
+		stepsHint: 'Jump straight to the step you need.',
 		playFrom: 'Play from {time}',
 		enlarge: 'Enlarge screenshot of step {n}',
 		previous: 'Previous',
@@ -102,6 +107,8 @@ export const STRINGS: Record<string, UiStrings> = {
 		videoTutorials: 'Tutoriels vidéo',
 		step: 'Étape {n}',
 		steps: 'Étapes',
+		stepsTitle: 'Étape par étape',
+		stepsHint: 'Allez directement à l’étape qui vous intéresse.',
 		playFrom: 'Lire à partir de {time}',
 		enlarge: 'Agrandir la capture de l’étape {n}',
 		previous: 'Précédent',
@@ -146,6 +153,8 @@ export const STRINGS: Record<string, UiStrings> = {
 		videoTutorials: 'دروس بالفيديو',
 		step: 'الخطوة {n}',
 		steps: 'الخطوات',
+		stepsTitle: 'خطوة بخطوة',
+		stepsHint: 'انتقل مباشرة إلى الخطوة التي تهمك.',
 		playFrom: 'تشغيل من {time}',
 		enlarge: 'تكبير لقطة الخطوة {n}',
 		previous: 'السابق',

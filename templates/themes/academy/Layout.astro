@@ -10,9 +10,12 @@ interface Props {
 	description?: string;
 	lang?: string;
 	seo?: SeoProps;
+	/** false: the page brings its own <main> (video page: the player block only) */
+	main?: boolean;
 }
 
-const { title, description, seo } = Astro.props;
+const { title, description, seo, main = true } = Astro.props;
+const Main = main ? 'main' : 'div';
 const lang = Astro.props.lang || siteLang;
 ---
 
@@ -35,9 +38,9 @@ const lang = Astro.props.lang || siteLang;
 			</div>
 		</div>
 	</header>
-	<main class="ac-main">
+	<Main class="ac-main">
 		<slot />
-	</main>
+	</Main>
 	<footer class="ac-footer">
 		<div class="ac-wrap">
 			<span>© {new Date().getFullYear()} {config.title}</span>

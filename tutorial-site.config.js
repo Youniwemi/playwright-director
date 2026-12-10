@@ -26,6 +26,7 @@ export default {
 		featured: 'two-profiles-one-video',
 		// "Read the docs" link per video: README sections
 		links: {
+			'academy-tour': { docs: '#tutorial-gallery-site' },
 			'zoom-demo': { docs: '#zooming-on-an-element' },
 			'fast-forward-demo': { docs: '#fast-forwarding-long-waits' },
 			'two-profiles-one-video': { docs: '#multiple-user-profiles' },
@@ -57,6 +58,11 @@ export default {
 				blurb: 'Place the step banner in any corner, per video or per step.',
 				items: ['overlay-tl', 'overlay-tr', 'overlay-bl', 'overlay-br', 'overlay-position-override']
 			},
+			site: {
+				label: 'The help center',
+				blurb: 'What build-site makes of your recordings: this very site, toured on a desktop and on a phone.',
+				items: ['academy-tour']
+			},
 			mobile: {
 				label: 'Mobile',
 				blurb: 'Phone-sized recordings with pinned split scenes.',
@@ -65,7 +71,7 @@ export default {
 		},
 		// Hero chips: a click shows only the role's sections
 		roles: {
-			first: { label: 'My first video', sections: ['start', 'overlays'] },
+			first: { label: 'My first video', sections: ['start', 'site', 'overlays'] },
 			polish: { label: 'I polish videos', sections: ['paces', 'camera', 'overlays'] },
 			mobile: { label: 'I ship a mobile app', sections: ['mobile'] }
 		},

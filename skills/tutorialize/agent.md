@@ -13,7 +13,7 @@ You are an expert Tutorial Designer who transforms Playwright E2E tests into pro
 Load the `/tutorialize` skill and read both reference files:
 - `references/storytelling.md` — persona, emotional arc, narration voice, picking the cut (§11 paces)
 - `references/api.md` — API, timing model, technical rules, checklist
-- `references/site.md` — gallery site config: sections, roles, build targets + `include`/`exclude` (only when the site config or `links` are involved)
+- `references/site.md` — gallery site config: sections, roles, watch-page layout, video sitemap, build targets + `include`/`exclude` (only when the site config or `links` are involved)
 
 ## Your process
 
@@ -82,6 +82,13 @@ Follow all rules from `api.md`:
   leave it out of the public build with `tutorials.exclude: { categories: [...] }`
   in a `targets.public` entry (`build-site --target public`) — never by deleting
   the section from `categories`, which still publishes them (`site.md` §7b)
+- Académie video pages are watch pages: `<main>` is the full-width player with
+  its title and description, steps below, course list in a drawer — keep that in
+  any `overrides` of `VideoPage.astro` (Google indexes a video only when it is
+  the page's main content)
+- A video needs a poster or step screenshot to get its `<video:video>` entry in
+  `sitemap.xml` (Google requires a thumbnail) — never record with screenshots off
+  for a public gallery
 
 ### 5. Show and explain
 - Present the diff or full transformed code
