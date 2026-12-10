@@ -7,7 +7,7 @@
       "slug": "two-profiles-one-video",
       "title": "Two profiles, one video",
       "duration": "0:22",
-      "durationSeconds": 21.7,
+      "durationSeconds": 21.9,
       "lang": "en",
       "langs": [
         "en"
@@ -18,7 +18,7 @@
       "slug": "split-screen-demo",
       "title": "Split screen demo",
       "duration": "0:21",
-      "durationSeconds": 21.1,
+      "durationSeconds": 21.3,
       "lang": "fr",
       "langs": [
         "fr"
@@ -29,7 +29,7 @@
       "slug": "first-invoice-walkthrough",
       "title": "Your first invoice",
       "duration": "1:07",
-      "durationSeconds": 67,
+      "durationSeconds": 67.1,
       "lang": "en",
       "langs": [
         "en"
@@ -40,7 +40,7 @@
       "slug": "first-invoice-docs",
       "title": "Your first invoice",
       "duration": "0:27",
-      "durationSeconds": 26.9,
+      "durationSeconds": 27.5,
       "lang": "en",
       "langs": [
         "en"
@@ -51,7 +51,7 @@
       "slug": "first-invoice-social",
       "title": "Your first invoice",
       "duration": "0:24",
-      "durationSeconds": 24.1,
+      "durationSeconds": 24.4,
       "lang": "en",
       "langs": [
         "en"
@@ -62,7 +62,7 @@
       "slug": "zoom-demo",
       "title": "Zooming on what matters",
       "duration": "0:44",
-      "durationSeconds": 43.8,
+      "durationSeconds": 44,
       "lang": "en",
       "langs": [
         "en"
@@ -73,7 +73,7 @@
       "slug": "fast-forward-demo",
       "title": "Skipping the waits",
       "duration": "0:24",
-      "durationSeconds": 23.7,
+      "durationSeconds": 23.8,
       "lang": "en",
       "langs": [
         "en"
@@ -84,7 +84,7 @@
       "slug": "type-blurred-demo",
       "title": "Typing a secret without leaking it",
       "duration": "0:15",
-      "durationSeconds": 14.7,
+      "durationSeconds": 14.8,
       "lang": "en",
       "langs": [
         "en"
@@ -146,6 +146,29 @@
       ]
     },
     {
+      "id": "academy-tour-mobile",
+      "slug": "academy-tour-mobile",
+      "title": "Your help center, built from your tests",
+      "duration": "0:52",
+      "durationSeconds": 51.5,
+      "lang": "en",
+      "langs": [
+        "en"
+      ],
+      "variant": "mobile"
+    },
+    {
+      "id": "academy-tour",
+      "slug": "academy-tour",
+      "title": "Your help center, built from your tests",
+      "duration": "0:50",
+      "durationSeconds": 49.5,
+      "lang": "en",
+      "langs": [
+        "en"
+      ]
+    },
+    {
       "id": "mobile-split-demo",
       "slug": "mobile-split-demo",
       "title": "Mobile split demo",
@@ -161,7 +184,7 @@
       "slug": "cursor-move",
       "title": "Cursor move",
       "duration": "0:08",
-      "durationSeconds": 7.9,
+      "durationSeconds": 8,
       "lang": "en",
       "langs": [
         "en"
