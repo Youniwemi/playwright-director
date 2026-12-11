@@ -77,7 +77,7 @@ tutorials: {
 ```
 
 - Sections show in key order; videos in `items` order, then unlisted ones in scan order.
-- `items` wins over the timeline `@feature:` tag. A slug = the test name without `.<lang>` / `-<variant>`,
+- `items` wins over the timeline `@feature:` tag. A slug = the test name without `.<lang>` (or `-<lang>`) / `-<variant>`,
   so one entry covers every language and variant (`items`, `premium`, `featured`, `links` alike).
   Recordings named after a translated title still group: languages of one test (same `testFile` + `testTitle`
   + variant) share the site-language recording's slug (else the first language's), whatever their ids.
@@ -178,7 +178,7 @@ npx playwright-director build-site --target public  # no admin tutorials → tut
   section ids (`tutorials.categories` keys — the section a tutorial is shown in: `items`, else its
   `@feature:` tag); `slugs` are globs on the slug (`*` any, `?` one character), e.g. `['admin-*']`.
   Published = matches `include` (or no `include`) and does not match `exclude`; matching = its
-  category is listed or its slug matches. `.<lang>` and `-<variant>` recordings follow their slug.
+  category is listed or its slug matches. `.<lang>` / `-<lang>` and `-<variant>` recordings follow their slug.
 - An excluded tutorial leaves **no trace**: no page, no `embed/<slug>*.json`, no `embed/index.json`
   entry, no `videos/<slug>*` file, nothing in search, sitemap, `links.json`, counts or durations.
   Sections left empty are hidden; a role whose sections are all hidden is hidden.

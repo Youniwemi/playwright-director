@@ -119,7 +119,7 @@ export class Tutorial {
 	private page: Page;
 	// Scene and variant options are kept in their own fields below, not in this bag.
 	private options: Required<
-		Omit<TutorialOptions, 'testTitle' | 'feature' | 'translate' | 'scenes' | 'focus' | 'sceneTransition' | 'variant' | 'links'>
+		Omit<TutorialOptions, 'testTitle' | 'feature' | 'translate' | 'scenes' | 'focus' | 'sceneTransition' | 'variant' | 'links' | 'langSeparator'>
 	> & { testTitle?: string; feature?: string; links?: TutorialLinks };
 	private initialized = false;
 	private testName: string;
@@ -154,13 +154,14 @@ export class Tutorial {
 		this.page = page;
 		// Env read here, not at module load, so tests can stub it per-instance.
 		this.variant = options.variant ?? (process.env.TUTORIAL_VARIANT || undefined);
-		// TUTORIAL_LANG records one spec per language: it wins over the option and suffixes outputs `.<lang>`.
+		// TUTORIAL_LANG records one spec per language: it wins over the option and suffixes outputs `<sep><lang>`.
 		const envLang = process.env.TUTORIAL_LANG || undefined;
+		const langSep = (options.langSeparator ?? process.env.TUTORIAL_LANG_SEPARATOR) === '-' ? '-' : '.';
 		const pace = resolvePace(options.pace);
 		this.paceProfile = PACE_PROFILES[pace];
 		const baseName = options.testName ?? `tutorial_${Date.now()}`;
 		this.testName = options.testName
-			? `${baseName}${this.variant ? `-${this.variant}` : ''}${paceSuffix(pace)}${envLang ? `.${envLang}` : ''}`
+			? `${baseName}${this.variant ? `-${this.variant}` : ''}${paceSuffix(pace)}${envLang ? `${langSep}${envLang}` : ''}`
 			: baseName;
 		this.translateFn = options.translate ?? ((k: string) => k);
 

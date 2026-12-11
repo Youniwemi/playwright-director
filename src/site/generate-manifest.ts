@@ -84,8 +84,9 @@ export function resolveLink(path: string | undefined, origin: string | undefined
 	return origin.replaceAll('{lang}', lang).replace(/\/$/, '') + (path.startsWith('/') ? path : `/${path}`);
 }
 
-/** id without its `.<lang>` suffix (TUTORIAL_LANG recordings) */
-const slugOf = (id: string, lang?: string) => (lang && id.endsWith(`.${lang}`) ? id.slice(0, -lang.length - 1) : id);
+/** id without its `.<lang>` or `-<lang>` suffix (TUTORIAL_LANG recordings, `langSeparator`) */
+const slugOf = (id: string, lang?: string) =>
+	lang && (id.endsWith(`-${lang}`) || id.endsWith(`.${lang}`)) ? id.slice(0, -lang.length - 1) : id;
 
 /**
  * The slug that groups the languages of one tutorial. Recordings named after their translated title have

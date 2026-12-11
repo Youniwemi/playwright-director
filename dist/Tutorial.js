@@ -88,13 +88,14 @@ export class Tutorial {
         this.page = page;
         // Env read here, not at module load, so tests can stub it per-instance.
         this.variant = options.variant ?? (process.env.TUTORIAL_VARIANT || undefined);
-        // TUTORIAL_LANG records one spec per language: it wins over the option and suffixes outputs `.<lang>`.
+        // TUTORIAL_LANG records one spec per language: it wins over the option and suffixes outputs `<sep><lang>`.
         const envLang = process.env.TUTORIAL_LANG || undefined;
+        const langSep = (options.langSeparator ?? process.env.TUTORIAL_LANG_SEPARATOR) === '-' ? '-' : '.';
         const pace = resolvePace(options.pace);
         this.paceProfile = PACE_PROFILES[pace];
         const baseName = options.testName ?? `tutorial_${Date.now()}`;
         this.testName = options.testName
-            ? `${baseName}${this.variant ? `-${this.variant}` : ''}${paceSuffix(pace)}${envLang ? `.${envLang}` : ''}`
+            ? `${baseName}${this.variant ? `-${this.variant}` : ''}${paceSuffix(pace)}${envLang ? `${langSep}${envLang}` : ''}`
             : baseName;
         this.translateFn = options.translate ?? ((k) => k);
         const audioBaseUrl = options.audioBaseUrl ?? DEFAULT_AUDIO_BASE_URL;

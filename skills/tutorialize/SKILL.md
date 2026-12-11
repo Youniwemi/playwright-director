@@ -70,7 +70,7 @@ COMPLETE: Celebrate the outcome, suggest what's next
   (`npx playwright-director build-site`) — even `skipVoice` steps show their
   text there, so write every step text to read well on the page too.
 - Each step's first sentence is its chapter title (gallery + in-app widget,
-  click = seek); for other locales, re-record with `TUTORIAL_LANG=xx` and let
+  click = seek); for other locales, re-record with `TUTORIAL_LANG=xx` (outputs `<name>.xx`, `<name>-xx` with `langSeparator: '-'`) and let
   the app follow `tutorial.lang` (`api.md` §1).
 - Set `links: { app, docs }` when the tutorial shows an app screen or has a
   docs page, and add the slug to a section's `items` in the site config

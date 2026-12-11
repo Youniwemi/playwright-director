@@ -439,7 +439,10 @@ await tutorial.complete();
 Run the same spec once per language with `TUTORIAL_LANG`. It overrides the
 `lang` option (narration + TTS voice: macOS Thomas / Samantha / Majed, Edge
 Henri / Guy / Hamed, or your `TUTORIAL_TTS_CMD` with `{lang}`) and suffixes
-every output with `.<lang>`. Drive the app UI and your texts from
+every output with `.<lang>` (`look.en`). `langSeparator: '-'` (or
+`TUTORIAL_LANG_SEPARATOR=-`) names them `look-en` instead, so page URLs carry
+no dot; the site groups both. Record your site's main language without
+`TUTORIAL_LANG`, so its recordings keep the plain name. Drive the app UI and your texts from
 `tutorial.lang`:
 
 ```typescript
@@ -654,6 +657,7 @@ run picks the clips up from cache.
 | `TUTORIAL_PACE` | `walkthrough` | Rendering cut: `walkthrough`, `snippet` (docs) or `demo` (social) — non-walkthrough paces suffix outputs `-<pace>` |
 | `TUTORIAL_VOICE_DIR` | `tutorials/.cache/voice` | Voice clip cache (read by recording, merge and `regen-voices`) |
 | `TUTORIAL_LANG` | none | Recording language — overrides `lang`, suffixes outputs `.<lang>` (one run per language) |
+| `TUTORIAL_LANG_SEPARATOR` | `.` | `-` names language outputs `<name>-<lang>` (option `langSeparator` wins) |
 | `TUTORIAL_VOICE` | `true` | Enable/disable voice narration |
 | `TUTORIAL_VOICE_NAME` | auto | TTS voice name override |
 | `TUTORIAL_TTS_CMD` | `say` (macOS) | Custom TTS command |

@@ -29,6 +29,19 @@ describe('TUTORIAL_LANG', () => {
 		expect((t as any).testName).toBe('look-mobile.ar');
 	});
 
+	it('langSeparator (option, else TUTORIAL_LANG_SEPARATOR) sets the separator before <lang>', async () => {
+		process.env.TUTORIAL_LANG = 'en';
+		const { Tutorial } = await import('../src/Tutorial');
+		expect((new Tutorial(mockPage() as any, { title: 'T', testName: 'look', langSeparator: '-' }) as any).testName).toBe('look-en');
+		process.env.TUTORIAL_LANG_SEPARATOR = '-';
+		try {
+			expect((new Tutorial(mockPage() as any, { title: 'T', testName: 'look' }) as any).testName).toBe('look-en');
+			expect((new Tutorial(mockPage() as any, { title: 'T', testName: 'look', langSeparator: '.' }) as any).testName).toBe('look.en');
+		} finally {
+			delete process.env.TUTORIAL_LANG_SEPARATOR;
+		}
+	});
+
 	it('keeps the lang option and the plain name without the env', async () => {
 		const { Tutorial } = await import('../src/Tutorial');
 		const t = new Tutorial(mockPage() as any, { title: 'T', testName: 'look', lang: 'fr' });
@@ -53,11 +66,12 @@ describe('site: one tutorial in several languages', () => {
 		rmSync(dir, { recursive: true, force: true });
 		for (const sub of ['videos', 'output']) mkdirSync(join(dir, sub), { recursive: true });
 		write('look', 'fr');
-		write('look.en', 'en');
-		write('look.ar', 'ar');
-		write('pair.en', 'en'); // no default-language recording
+		write('look-en', 'en');
+		write('look.ar', 'ar'); // both separators group
+		write('pair-en', 'en'); // no default-language recording
 
 		const manifest = generateManifest(scanTutorials(dir), config);
+		expect(manifest.videos.find((v) => v.id === 'look-en')!.slug).toBe('look');
 		const look = manifest.videos.find((v) => v.id === 'look.ar')!;
 		expect(look.slug).toBe('look');
 		expect(look.lang).toBe('ar');
@@ -67,10 +81,12 @@ describe('site: one tutorial in several languages', () => {
 		const paths = files.map((f) => f.path).sort();
 		expect(paths).toEqual([
 			'embed/index.json',
+			'embed/look-en.json', // id alias
 			'embed/look.ar.json',
 			'embed/look.en.json',
 			'embed/look.fr.json',
 			'embed/look.json',
+			'embed/pair-en.json', // id alias
 			'embed/pair.en.json',
 			'embed/pair.json'
 		]);
@@ -82,7 +98,7 @@ describe('site: one tutorial in several languages', () => {
 		// the index lists each slug once, in the default language when it exists
 		expect(byPath['embed/index.json'].tutorials.map((t: any) => [t.id, t.slug, t.lang, t.langs])).toEqual([
 			['look', 'look', 'fr', ['ar', 'en', 'fr']],
-			['pair.en', 'pair', 'en', ['en']]
+			['pair-en', 'pair', 'en', ['en']]
 		]);
 		rmSync(dir, { recursive: true, force: true });
 	});
