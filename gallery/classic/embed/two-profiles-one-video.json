@@ -4,7 +4,7 @@
   "title": "Two profiles, one video",
   "description": "Two people, two sessions, one screen.",
   "duration": "0:22",
-  "durationSeconds": 21.9,
+  "durationSeconds": 21.7,
   "slug": "two-profiles-one-video",
   "lang": "en",
   "langs": [
@@ -20,7 +20,7 @@
   "steps": [
     {
       "num": 1,
-      "at": 3.86,
+      "at": 3.85,
       "title": "Sara signs in to the accounting app",
       "key": "Sara signs in to the accounting app",
       "text": "Sara signs in to the accounting app",
@@ -28,7 +28,7 @@
     },
     {
       "num": 2,
-      "at": 9.01,
+      "at": 8.91,
       "title": "ACME signs in to the client portal",
       "key": "ACME signs in to the client portal",
       "text": "ACME signs in to the client portal",
@@ -36,7 +36,7 @@
     },
     {
       "num": 3,
-      "at": 14.15,
+      "at": 13.98,
       "title": "Both profiles, signed in at once",
       "key": "Both profiles, signed in at once",
       "text": "Both profiles, signed in at once",

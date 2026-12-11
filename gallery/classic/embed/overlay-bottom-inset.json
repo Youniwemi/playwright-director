@@ -17,7 +17,7 @@
   "steps": [
     {
       "num": 1,
-      "at": 0.02,
+      "at": 0.01,
       "title": "Raised card",
       "key": "Raised card",
       "text": "Raised card",

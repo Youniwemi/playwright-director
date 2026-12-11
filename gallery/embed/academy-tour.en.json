@@ -3,8 +3,8 @@
   "id": "academy-tour",
   "title": "Your help center, built from your tests",
   "description": "Your tests already know your product. One command turns their recordings into a help center. Here is what your users get — nothing on this site was written by hand.",
-  "duration": "0:50",
-  "durationSeconds": 49.5,
+  "duration": "0:49",
+  "durationSeconds": 48.7,
   "slug": "academy-tour",
   "lang": "en",
   "langs": [
@@ -20,7 +20,7 @@
   "steps": [
     {
       "num": 1,
-      "at": 11.67,
+      "at": 11.66,
       "title": "Search for what you need",
       "key": "Search for what you need",
       "text": "Search for what you need",
@@ -28,7 +28,7 @@
     },
     {
       "num": 2,
-      "at": 15.69,
+      "at": 15.52,
       "title": "Or pick your profile",
       "key": "Or pick your profile",
       "text": "Or pick your profile",
@@ -36,7 +36,7 @@
     },
     {
       "num": 3,
-      "at": 21.11,
+      "at": 20.85,
       "title": "Open a tutorial",
       "key": "Open a tutorial",
       "text": "Open a tutorial",
@@ -44,7 +44,7 @@
     },
     {
       "num": 4,
-      "at": 26.65,
+      "at": 26.24,
       "title": "Jump straight to a step",
       "key": "Jump straight to a step",
       "text": "Jump straight to a step",
@@ -52,7 +52,7 @@
     },
     {
       "num": 5,
-      "at": 30.97,
+      "at": 30.42,
       "title": "Or read instead of watching",
       "key": "Or read instead of watching",
       "text": "Or read instead of watching",
@@ -60,7 +60,7 @@
     },
     {
       "num": 6,
-      "at": 34.89,
+      "at": 34.25,
       "title": "Move on to the next tutorial",
       "key": "Move on to the next tutorial",
       "text": "Move on to the next tutorial",

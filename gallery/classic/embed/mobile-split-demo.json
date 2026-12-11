@@ -3,8 +3,8 @@
   "id": "mobile-split-demo",
   "title": "Mobile split demo",
   "description": "Sara ouvre son espace comptable",
-  "duration": "0:16",
-  "durationSeconds": 15.6,
+  "duration": "0:15",
+  "durationSeconds": 15.5,
   "slug": "mobile-split-demo",
   "lang": "fr",
   "langs": [
@@ -28,7 +28,7 @@
     },
     {
       "num": 2,
-      "at": 4.69,
+      "at": 4.6,
       "title": "Le client répond sur son téléphone",
       "key": "Le client répond sur son téléphone",
       "text": "Le client répond sur son téléphone",
@@ -36,7 +36,7 @@
     },
     {
       "num": 3,
-      "at": 8.86,
+      "at": 8.72,
       "title": "Retour chez la comptable",
       "key": "Retour chez la comptable",
       "text": "Retour chez la comptable",

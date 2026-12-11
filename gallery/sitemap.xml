@@ -12,218 +12,218 @@
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/two-profiles-one-video/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/two-profiles-one-video-poster.webp</video:thumbnail_loc>
       <video:title>Two profiles, one video</video:title>
       <video:description>Two people, two sessions, one screen. — Sara signs in to the accounting app · ACME signs in to the client portal · Both profiles, signed in at once</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/two-profiles-one-video.webm</video:content_loc>
       <video:duration>22</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/split-screen-demo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/split-screen-demo-poster.webp</video:thumbnail_loc>
       <video:title>Split screen demo</video:title>
       <video:description>Sara ouvre son espace comptable — Sara ouvre son espace comptable · Vue partagée — focus sur le client · Les deux écrans côte à côte · Focus sur la comptable · Le client reprend la main</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/split-screen-demo.webm</video:content_loc>
       <video:duration>21</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/first-invoice-walkthrough/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-walkthrough-poster.webp</video:thumbnail_loc>
       <video:title>Your first invoice</video:title>
       <video:description>Send your first invoice in a minute. By the end, your client receives a numbered invoice by email, and you can follow its payment from this list. — Start a new invoice · Pick your client · Add what you sold · Check the total · Send it</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-walkthrough.webm</video:content_loc>
       <video:duration>67</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/first-invoice-docs-snippet/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-docs-snippet-poster.webp</video:thumbnail_loc>
       <video:title>Your first invoice</video:title>
       <video:description>Send your first invoice in a minute. By the end, your client receives a numbered invoice by email, and you can follow its payment from this list. — Start a new invoice · Pick your client · Add what you sold · Check the total · Send it</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-docs-snippet.webm</video:content_loc>
-      <video:duration>28</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/first-invoice-social-demo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-social-demo-poster.webp</video:thumbnail_loc>
       <video:title>Your first invoice</video:title>
       <video:description>Send your first invoice in a minute. By the end, your client receives a numbered invoice by email, and you can follow its payment from this list. — Start a new invoice · Pick your client · Add what you sold · Check the total · Send it</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-social-demo.webm</video:content_loc>
       <video:duration>24</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/zoom-demo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/zoom-demo-poster.webp</video:thumbnail_loc>
       <video:title>Zooming on what matters</video:title>
       <video:description>Point the camera at what matters. zoom() pushes in on any element — a badge, a card, a whole panel — with or without blurring the rest. — Revenue is up this month · October is the best month so far · One invoice is late · The sidebar counts late invoices too · Turn on automatic reminders · Save</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/zoom-demo.webm</video:content_loc>
       <video:duration>44</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/fast-forward-demo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/fast-forward-demo-poster.webp</video:thumbnail_loc>
       <video:title>Skipping the waits</video:title>
       <video:description>Skip the boring part. Long waits are fast-forwarded in the final video, like an old VHS tape. — Generate the quarterly report · Export it as a PDF · The PDF is ready</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/fast-forward-demo.webm</video:content_loc>
       <video:duration>24</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/type-blurred-demo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/type-blurred-demo-poster.webp</video:thumbnail_loc>
       <video:title>Typing a secret without leaking it</video:title>
       <video:description>The email is typed normally — it stays readable — The email is typed normally — it stays readable · The password is typed blurred — unreadable on screen · Submit</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/type-blurred-demo.webm</video:content_loc>
       <video:duration>15</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/overlay-tl/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-tl-poster.webp</video:thumbnail_loc>
       <video:title>Overlay TL</video:title>
       <video:description>First step — First step · Second step</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-tl.webm</video:content_loc>
       <video:duration>9</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/overlay-tr/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-tr-poster.webp</video:thumbnail_loc>
       <video:title>Overlay TR</video:title>
       <video:description>First step — First step · Second step</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-tr.webm</video:content_loc>
       <video:duration>9</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/overlay-bl/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-bl-poster.webp</video:thumbnail_loc>
       <video:title>Overlay BL</video:title>
       <video:description>First step — First step · Second step</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-bl.webm</video:content_loc>
       <video:duration>9</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/overlay-br/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-br-poster.webp</video:thumbnail_loc>
       <video:title>Overlay BR</video:title>
       <video:description>First step — First step · Second step</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-br.webm</video:content_loc>
       <video:duration>9</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/overlay-position-override/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-position-override-poster.webp</video:thumbnail_loc>
       <video:title>Position override</video:title>
       <video:description>Top-left step — Top-left step · Bottom-right step</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-position-override.webm</video:content_loc>
       <video:duration>9</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/academy-tour-mobile/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/academy-tour-mobile-poster.webp</video:thumbnail_loc>
       <video:title>Your help center, built from your tests</video:title>
       <video:description>Your tests already know your product. One command turns their recordings into a help center. Here is what your users get — nothing on this site was written by hand. — Search for what you need · Or pick your profile · Open a tutorial · Jump straight to a step · Or read instead of watching · Move on to the next tutorial</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/academy-tour-mobile.webm</video:content_loc>
-      <video:duration>52</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:duration>50</video:duration>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/academy-tour/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/academy-tour-poster.webp</video:thumbnail_loc>
       <video:title>Your help center, built from your tests</video:title>
       <video:description>Your tests already know your product. One command turns their recordings into a help center. Here is what your users get — nothing on this site was written by hand. — Search for what you need · Or pick your profile · Open a tutorial · Jump straight to a step · Or read instead of watching · Move on to the next tutorial</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/academy-tour.webm</video:content_loc>
-      <video:duration>50</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:duration>49</video:duration>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/mobile-split-demo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/mobile-split-demo-poster.webp</video:thumbnail_loc>
       <video:title>Mobile split demo</video:title>
       <video:description>Sara ouvre son espace comptable — Sara ouvre son espace comptable · Le client répond sur son téléphone · Retour chez la comptable</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/mobile-split-demo.webm</video:content_loc>
       <video:duration>16</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/cursor-move/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/cursor-move-poster.webp</video:thumbnail_loc>
       <video:title>Cursor move</video:title>
       <video:description>Move to A — Move to A · Move to B</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/cursor-move.webm</video:content_loc>
       <video:duration>8</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
   <url>
     <loc>https://youniwemi.github.io/playwright-director/gallery/overlay-bottom-inset/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <video:video>
       <video:thumbnail_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-bottom-inset-poster.webp</video:thumbnail_loc>
       <video:title>Bottom inset</video:title>
       <video:description>Raised card — Raised card</video:description>
       <video:content_loc>https://youniwemi.github.io/playwright-director/gallery/videos/overlay-bottom-inset.webm</video:content_loc>
       <video:duration>7</video:duration>
-      <video:publication_date>2026-12-10T00:00:00+00:00</video:publication_date>
+      <video:publication_date>2026-12-11T00:00:00+00:00</video:publication_date>
     </video:video>
   </url>
 </urlset>

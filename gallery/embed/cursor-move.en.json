@@ -4,7 +4,7 @@
   "title": "Cursor move",
   "description": "Move to A",
   "duration": "0:08",
-  "durationSeconds": 8,
+  "durationSeconds": 7.9,
   "slug": "cursor-move",
   "lang": "en",
   "langs": [
@@ -25,7 +25,7 @@
     },
     {
       "num": 2,
-      "at": 2.99,
+      "at": 2.9,
       "title": "Move to B",
       "key": "Move to B",
       "text": "Move to B",
