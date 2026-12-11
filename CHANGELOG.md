@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.9
+
+### Added
+
+- **`langSeparator` option** (env `TUTORIAL_LANG_SEPARATOR`): `'-'` names `TUTORIAL_LANG` recordings `look-en` instead of `look.en`, so page URLs carry no dot (`/look-en/`). Default `'.'`: nothing changes. The site groups both forms, so a gallery can mix them while it migrates (rename video, `_timeline.json` + its `testName`, transcript, poster and steps, then redirect `/<slug>.<lang>/`).
+
 ## 0.6.8
 
 ### Added

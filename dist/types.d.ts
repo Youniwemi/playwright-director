@@ -65,6 +65,9 @@ export interface TutorialOptions {
      *  The variant `'mobile'` also switches to a compact overlay and, with 2+
      *  scenes, a permanent split stage (all scenes visible, ratios ignored). */
     variant?: string;
+    /** Separator before the TUTORIAL_LANG suffix: `'.'` (default, `look.en`) or `'-'` (`look-en`, no dot in
+     *  page URLs). Defaults to process.env.TUTORIAL_LANG_SEPARATOR. The site groups both. */
+    langSeparator?: '.' | '-';
     /** Rendering pace — `walkthrough` (default, everything narrated), `snippet`
      *  (doc clip: "do" halves and context titles only) or `demo` (showcase cut).
      *  Defaults to process.env.TUTORIAL_PACE. A non-walkthrough pace suffixes
