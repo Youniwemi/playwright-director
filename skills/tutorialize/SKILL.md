@@ -62,7 +62,8 @@ COMPLETE: Celebrate the outcome, suggest what's next
 
 ### 4. Verify
 - Test passes without `TUTORIAL_MODE` (plain E2E)
-- Test passes with `TUTORIAL_MODE=true` (video generation)
+- Test passes with `TUTORIAL_MODE=true` (video generation; `TUTORIAL_ENCODE=auto`
+  skips the re-encoding of small videos, `api.md` §8)
 - Watch the generated video — does it feel human? Does something move on
   screen within two seconds? Record the short cut too
   (`TUTORIAL_PACE=snippet` or `demo`) and check it still tells the story.

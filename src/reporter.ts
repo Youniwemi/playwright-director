@@ -1,22 +1,28 @@
 import type { Reporter, TestCase, TestResult } from '@playwright/test/reporter';
 import { execSync } from 'child_process';
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
 import { join } from 'path';
+import { buildCopyCommand, resolveEncodeMode, shouldCopyVideo, type EncodeMode } from './video-copy.js';
 
 const OUTPUT_DIR = process.env.TUTORIAL_OUTPUT_DIR || 'tutorials/output';
 
 export interface TutorialReporterOptions {
 	mappingFile?: string;
 	tutorialsJson?: string;
+	/** Re-encode videos: 'always' (default), 'auto' (only above 25 MiB) or 'never'. Defaults to process.env.TUTORIAL_ENCODE. */
+	encode?: EncodeMode;
 }
 
 class TutorialMergeReporter implements Reporter {
 	private mappingFile: string;
 	private tutorialsJson: string;
+	private encode: EncodeMode;
 
 	constructor(options: TutorialReporterOptions = {}) {
 		this.mappingFile = options.mappingFile ?? process.env.TUTORIAL_MAPPING_FILE ?? 'tutorial-mapping.txt';
 		this.tutorialsJson = options.tutorialsJson ?? process.env.TUTORIAL_TUTORIALS_JSON ?? 'tutorials.json';
+		this.encode = resolveEncodeMode(options.encode ?? process.env.TUTORIAL_ENCODE);
 	}
 
 	onBegin(): void {
@@ -33,6 +39,7 @@ class TutorialMergeReporter implements Reporter {
 			return;
 		}
 
+		let workDir: string | undefined;
 		try {
 			const timeline = JSON.parse(readFileSync(timelinePath, 'utf-8'));
 			const mergeCmd = timeline.mergeCommand;
@@ -76,13 +83,21 @@ class TutorialMergeReporter implements Reporter {
 				}
 			}
 
-			console.log(`[TutorialMerge] Merging: ${test.title}`);
+			let copied = false;
+			if (videoPath && existsSync(videoPath) && shouldCopyVideo(this.encode, statSync(videoPath).size, timeline.totalDurationMs, !!timeline.fastForward?.length)) {
+				workDir = mkdtempSync(join(tmpdir(), 'tutorial-copy-'));
+				const copyCmd = buildCopyCommand(finalCmd, videoPath, workDir);
+				if (copyCmd) [finalCmd, copied] = [copyCmd, true];
+			}
+			console.log(`[TutorialMerge] Merging (video ${copied ? 'copied' : 'encoded'}): ${test.title}`);
 			execSync(finalCmd, { stdio: 'inherit' });
 			console.log(`[TutorialMerge] Done: ${test.title}`);
 
 			this.patchTutorialsDuration(timeline);
 		} catch (e: any) {
 			console.error(`[TutorialMerge] Failed for "${test.title}": ${e.message}`);
+		} finally {
+			if (workDir) rmSync(workDir, { recursive: true, force: true });
 		}
 	}
 
