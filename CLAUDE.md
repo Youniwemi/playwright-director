@@ -66,7 +66,8 @@ Orchestrates seven subsystems, each in its own file:
 ### Other modules
 
 - `src/pace.ts` — `PACE_PROFILES` (`walkthrough` / `snippet` / `demo`: what is narrated + timings), `resolvePace()`, `paceSuffix()`
-- `src/merge.ts` — Builds the ffmpeg filter-complex command (voice clips at precise timestamps + background music + video copy)
+- `src/merge.ts` — Builds the ffmpeg filter-complex command (voice clips at precise timestamps + background music + VP9 encode in realtime mode: ~7× less CPU than `-cpu-used 4`, files ~35% bigger)
+- `src/video-copy.ts` — `encode` mode (reporter option, else `TUTORIAL_ENCODE`): `always` / `auto` (copy when raw video + audio ≤ 25 MiB, Cloudflare Pages' limit) / `never`. Decided in the reporter, the only place that sees the finished recording. A plain `-ss … -c:v copy` starts on the previous keyframe (one every ~5 s), so the voice would drift: `buildCopyCommand` encodes trim → next keyframe and concatenates the rest untouched. Fast-forwarded timelines are always encoded
 - `src/tts-provider.ts` — TTS provider abstraction: `CommandTTSProvider` (macOS say / custom `TUTORIAL_TTS_CMD`), `EdgeTTSProvider`, `TTSManager`
 - `src/slugify.ts` — Unicode-aware slug generation (handles Latin diacritics + Arabic hamza marks)
 - `src/transcript.ts` — Shared transcript markdown builder + parser + `applyCorrections()` (writes edited transcript texts back into the test source)
@@ -142,6 +143,7 @@ Entry points: `playwright-director` (main), `playwright-director/reporter`, `pla
 | `TUTORIAL_MUSIC` | Background music file URL |
 | `TUTORIAL_MUSIC_VOLUME` / `TUTORIAL_VOICE_VOLUME` | Audio levels |
 | `TUTORIAL_MAPPING_FILE` / `TUTORIAL_TUTORIALS_JSON` | Reporter: mapping + metadata files |
+| `TUTORIAL_ENCODE` | Reporter: `always` (default), `auto`, `never` — when the video is re-encoded (option `encode` wins) |
 
 ## Testing notes
 

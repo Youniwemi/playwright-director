@@ -592,10 +592,22 @@ export default defineConfig({
     ['playwright-director/reporter', {
       mappingFile: 'path/to/tutorial-mapping.txt',  // optional
       tutorialsJson: 'path/to/tutorials.json',      // optional
+      encode: 'auto',                               // optional: 'always' (default), 'auto', 'never'
     }],
   ],
 });
 ```
+
+`encode` (or `TUTORIAL_ENCODE`; the option wins) says when the video is re-encoded:
+
+| Value | Video | Use it for |
+|---|---|---|
+| `always` (default) | Encoded, smallest files | Published galleries |
+| `auto` | Copied when the result fits in 25 MiB (Cloudflare Pages' limit per file), else encoded | Fast local runs that can still be deployed |
+| `never` | Copied | Fastest, whatever the size |
+
+A copy costs almost no CPU, but the file is several times bigger. Videos with
+fast-forwarded spans are always encoded: re-timing needs it.
 
 ### Utilities
 
@@ -667,6 +679,7 @@ run picks the clips up from cache.
 | `TUTORIAL_VOICE_VOLUME` | `2.5` | Voice narration volume |
 | `TUTORIAL_MAPPING_FILE` | none | Tutorial-to-video mapping file |
 | `TUTORIAL_TUTORIALS_JSON` | none | Tutorials metadata JSON |
+| `TUTORIAL_ENCODE` | `always` | Re-encode the video: `always`, `auto` (only above 25 MiB) or `never` (reporter option `encode` wins) |
 
 ## Styling
 

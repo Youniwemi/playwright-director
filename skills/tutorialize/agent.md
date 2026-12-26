@@ -91,6 +91,9 @@ Follow all rules from `api.md`:
 - A video needs a poster or step screenshot to get its `<video:video>` entry in
   `sitemap.xml` (Google requires a thumbnail) — never record with screenshots off
   for a public gallery
+- Busy machine or draft takes: `TUTORIAL_ENCODE=auto` (or reporter option
+  `encode`) copies the recording instead of encoding it while it fits in 25 MiB
+  (`api.md` §8)
 
 ### 5. Show and explain
 - Present the diff or full transformed code

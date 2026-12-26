@@ -1,4 +1,6 @@
 import { type FastForwardSegment } from './fast-forward.js';
+export declare const VIDEO_ENCODE_ARGS = "-c:v libvpx-vp9 -b:v 330k -crf 40 -row-mt 1 -deadline realtime -cpu-used 6";
+export declare const AUDIO_KBPS = 64;
 export interface MergeOptions {
     audioDir: string;
     musicFile: string;

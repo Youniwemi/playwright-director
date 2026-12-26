@@ -2,6 +2,8 @@ import { existsSync } from 'fs';
 import { join } from 'path';
 import { buildFastForwardFilter } from './fast-forward.js';
 import { voiceCacheDir } from './voice-dir.js';
+export const VIDEO_ENCODE_ARGS = '-c:v libvpx-vp9 -b:v 330k -crf 40 -row-mt 1 -deadline realtime -cpu-used 6';
+export const AUDIO_KBPS = 64;
 const DEFAULT_OPTIONS = {
     musicFile: 'static/audio/tutorial-background.mp3',
     musicVolume: 0.15,
@@ -66,7 +68,7 @@ export function buildMergeCommand(timeline, videoPath, outputPath, options = {})
     }).join(' ');
     // Trim dead time from video start (preload period)
     const trimSs = timeline.videoTrimMs ? `-ss ${(timeline.videoTrimMs / 1000).toFixed(3)}` : '';
-    const command = `ffmpeg -y ${trimSs} ${inputArgs} -filter_complex "${filter}" -map ${videoMap} -map "[aout]" -c:v libvpx-vp9 -b:v 330k -crf 40 -row-mt 1 -cpu-used 4 -c:a libopus -b:a 64k -t ${videoDuration} "${outputPath}"`;
+    const command = `ffmpeg -y ${trimSs} ${inputArgs} -filter_complex "${filter}" -map ${videoMap} -map "[aout]" ${VIDEO_ENCODE_ARGS} -c:a libopus -b:a ${AUDIO_KBPS}k -t ${videoDuration} "${outputPath}"`;
     return { command, inputs, filter };
 }
 //# sourceMappingURL=merge.js.map

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.10
+
+### Added
+
+- **`encode` reporter option** (env `TUTORIAL_ENCODE`): `'always'` (default) encodes every video; `'auto'` copies the recording when the result fits in 25 MiB (Cloudflare Pages' limit per file) and encodes it otherwise; `'never'` always copies. A copy costs almost no CPU but is several times bigger. Voice sync is unchanged. Fast-forwarded videos are always encoded.
+
+### Changed
+
+- **The merge encodes about 7× cheaper.** VP9 now runs in realtime mode (`-deadline realtime -cpu-used 6`): a 38 s recording takes 7.5 CPU-seconds instead of 51, with no visible difference. Files are about 35% bigger (0.82 → 1.11 MB on that recording, video track only).
+
 ## 0.6.9
 
 ### Added

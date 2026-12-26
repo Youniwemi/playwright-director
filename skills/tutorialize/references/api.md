@@ -286,6 +286,7 @@ Environment variables:
 - `TUTORIAL_TTS_CMD` — custom TTS command with `{lang}`, `{text}`, `{output}` placeholders
 - `TUTORIAL_VOICE_NAME` — voice name override
 - `TUTORIAL_OUTPUT_DIR` — timeline output dir (default: `tutorials/output`)
+- `TUTORIAL_ENCODE` — `always` (default), `auto` or `never`: when the video is re-encoded (§8)
 
 ## 8. Playwright Reporter
 
@@ -298,10 +299,16 @@ export default defineConfig({
     ['playwright-director/reporter', {
       mappingFile: 'path/to/tutorial-mapping.txt',
       tutorialsJson: 'path/to/tutorials.json',
+      encode: 'auto', // 'always' (default) | 'auto' | 'never'; else env TUTORIAL_ENCODE
     }],
   ],
 });
 ```
+
+`encode`: `always` gives the smallest files; `auto` copies the recording when the
+result fits in 25 MiB (Cloudflare Pages' limit) and encodes it otherwise; `never`
+always copies. A copy costs almost no CPU but is several times bigger.
+Fast-forwarded videos are always encoded.
 
 Never override `--reporter` on the CLI — it disables the merge step.
 
