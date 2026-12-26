@@ -3,8 +3,8 @@
   "id": "academy-tour-mobile",
   "title": "Your help center, built from your tests",
   "description": "Your tests already know your product. One command turns their recordings into a help center. Here is what your users get — nothing on this site was written by hand.",
-  "duration": "0:50",
-  "durationSeconds": 49.6,
+  "duration": "0:53",
+  "durationSeconds": 52.6,
   "variant": "mobile",
   "slug": "academy-tour-mobile",
   "lang": "en",
@@ -29,7 +29,7 @@
     },
     {
       "num": 2,
-      "at": 15.72,
+      "at": 15.76,
       "title": "Or pick your profile",
       "key": "Or pick your profile",
       "text": "Or pick your profile",
@@ -37,7 +37,7 @@
     },
     {
       "num": 3,
-      "at": 21.17,
+      "at": 21.2,
       "title": "Open a tutorial",
       "key": "Open a tutorial",
       "text": "Open a tutorial",
@@ -45,7 +45,7 @@
     },
     {
       "num": 4,
-      "at": 26.7,
+      "at": 29.49,
       "title": "Jump straight to a step",
       "key": "Jump straight to a step",
       "text": "Jump straight to a step",
@@ -53,7 +53,7 @@
     },
     {
       "num": 5,
-      "at": 31,
+      "at": 33.88,
       "title": "Or read instead of watching",
       "key": "Or read instead of watching",
       "text": "Or read instead of watching",
@@ -61,7 +61,7 @@
     },
     {
       "num": 6,
-      "at": 34.93,
+      "at": 37.79,
       "title": "Move on to the next tutorial",
       "key": "Move on to the next tutorial",
       "text": "Move on to the next tutorial",
