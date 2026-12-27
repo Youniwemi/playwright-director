@@ -10,10 +10,19 @@ import { serveStatic } from './static-server.js';
 
 /**
  * The built gallery, both themes, fr + ar: layout at phone and desktop width, search,
- * chapter seeking (+ `?t=`), axe, the `head` option. Builds two sites from a generated 12 s video (needs ffmpeg).
+ * chapter seeking (+ `?t=`), axe, the `head`, `header` and `footer` options. Builds each theme with and without
+ * the options, from a generated 12 s video (needs ffmpeg).
  */
 const THEMES = ['academy', 'classic'] as const;
 const HEAD = `<script>window.analytics = 'on';</script>`;
+const HEADER = {
+	fr: `<a href="https://example.com/fr">Exemple</a> <a href="https://example.com/fr/pricing">Tarifs</a>`,
+	ar: `<a href="https://example.com/ar">مثال</a> <a href="https://example.com/ar/pricing">الأسعار</a>`
+};
+const FOOTER = {
+	fr: `<a href="https://example.com/fr/terms">Conditions</a> · © Exemple`,
+	ar: `<a href="https://example.com/ar/terms">الشروط</a> · © مثال`
+};
 let root: string;
 const servers: Server[] = [];
 const origins: Record<string, string> = {};
@@ -23,6 +32,14 @@ const serve = async (dir: string) => {
 	servers.push(server);
 	return origin;
 };
+
+/** Every built page of a site: 2 homes, 4 video pages */
+const pagesOf = (site: string) => {
+	const files = (readdirSync(join(root, site), { recursive: true }) as string[]).filter((f) => f.endsWith('.html'));
+	expect(files.length).toBeGreaterThanOrEqual(6);
+	return files.map((file) => ({ file, html: readFileSync(join(root, site, file), 'utf-8') }));
+};
+const count = (html: string, text: string) => html.split(text).length - 1;
 
 test.beforeAll(async () => {
 	test.setTimeout(240_000);
@@ -57,13 +74,17 @@ test.beforeAll(async () => {
 			})
 		);
 	}
-	for (const theme of THEMES) {
-		const output = join(root, theme);
+	const build = async (name: string, options: object) => {
+		const output = join(root, name);
 		// .mjs: Playwright's loader turns a .js config outside a "type": "module" package into CommonJS
-		const configPath = join(root, `${theme}.config.mjs`);
-		writeFileSync(configPath, `export default ${JSON.stringify({ title: 'Aide', theme, input: root, timelines, videos, output, lang: 'fr,ar', baseUrl: '/', head: HEAD, tutorials: { roles: { payroll: { label: { fr: 'Je gère la paie', ar: 'أدير الأجور' }, sections: ['payroll'] } } } })};`);
+		const configPath = join(root, `${name}.config.mjs`);
+		writeFileSync(configPath, `export default ${JSON.stringify({ title: 'Aide', input: root, timelines, videos, output, lang: 'fr,ar', baseUrl: '/', tutorials: { roles: { payroll: { label: { fr: 'Je gère la paie', ar: 'أدير الأجور' }, sections: ['payroll'] } } }, ...options })};`);
 		await buildSite(configPath);
-		origins[theme] = await serve(output);
+		return output;
+	};
+	for (const theme of THEMES) {
+		origins[theme] = await serve(await build(theme, { theme, head: HEAD, header: HEADER, footer: FOOTER }));
+		await build(`${theme}-plain`, { theme });
 	}
 });
 
@@ -75,13 +96,30 @@ test.afterAll(() => {
 for (const theme of THEMES) {
 	test.describe(`${theme} site`, () => {
 		test('head option: once in the <head> of every page', () => {
-			const dir = join(root, theme);
-			const pages = (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith('.html'));
-			expect(pages.length).toBeGreaterThanOrEqual(6); // 2 homes, 4 video pages
-			for (const file of pages) {
-				const html = readFileSync(join(dir, file), 'utf-8');
-				expect(html.split(HEAD), file).toHaveLength(2);
+			for (const { file, html } of pagesOf(theme)) {
+				expect(count(html, HEAD), file).toBe(1);
 				expect(html.split('</head>')[0], file).toContain(HEAD);
+			}
+		});
+
+		test('header and footer options: once on every page, in its language, language links kept', () => {
+			for (const { file, html } of pagesOf(theme)) {
+				const [lang, other] = html.includes('<html lang="ar"') ? (['ar', 'fr'] as const) : (['fr', 'ar'] as const);
+				for (const option of [HEADER, FOOTER]) {
+					expect(count(html, option[lang]), file).toBe(1);
+					expect(count(html, option[other]), file).toBe(0);
+				}
+				expect(html, file).not.toContain('playwright-director</span>'); // the default footer
+				for (const l of ['fr', 'ar']) expect(count(html, `hreflang="${l}"`), file).toBe(1);
+			}
+		});
+
+		test('without the options: the default header and footer', () => {
+			const logo = { academy: 'class="ac-logo"', classic: 'class="logo"' }[theme];
+			for (const { file, html } of pagesOf(`${theme}-plain`)) {
+				expect(html, file).toMatch(new RegExp(`<a href="[^"]*" ${logo}`));
+				expect(html, file).toContain(`© ${new Date().getFullYear()} Aide</span>`);
+				expect(count(html, 'playwright-director</span>'), file).toBe(1);
 			}
 		});
 

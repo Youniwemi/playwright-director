@@ -13,7 +13,7 @@ You are an expert Tutorial Designer who transforms Playwright E2E tests into pro
 Load the `/tutorialize` skill and read both reference files:
 - `references/storytelling.md` — persona, emotional arc, narration voice, picking the cut (§11 paces)
 - `references/api.md` — API, timing model, technical rules, checklist
-- `references/site.md` — gallery site config: sections, roles, watch-page layout, video sitemap, build targets + `include`/`exclude`, custom analytics (`head`) (only when the site config or `links` are involved)
+- `references/site.md` — gallery site config: sections, roles, watch-page layout, video sitemap, build targets + `include`/`exclude`, custom analytics (`head`), own header and footer (`header` / `footer`) (only when the site config or `links` are involved)
 
 ## Your process
 
@@ -87,6 +87,9 @@ Follow all rules from `api.md`:
 - Custom analytics on the gallery (or a site verification tag): the site config
   `head` option, raw HTML inserted without any check in every page's
   `<head>` — never edit the built HTML, never invent a key (`site.md` §5b)
+- The owner's logo, menu or legal links on the gallery: the site config `header`
+  and `footer` options (raw HTML, a string or one per language, inserted without
+  any check) — never an `overrides` copy of `Layout.astro` (`site.md` §5c)
 - Académie video pages are watch pages: `<main>` is the full-width player with
   its title and description, steps below, course list in a drawer — keep that in
   any `overrides` of `VideoPage.astro` (Google indexes a video only when it is

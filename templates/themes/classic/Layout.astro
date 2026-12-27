@@ -2,7 +2,7 @@
 import Shell from '../layouts/Shell.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import type { SeoProps } from '../components/Seo.astro';
-import { config, base } from '../lib/site';
+import { config, base, loc } from '../lib/site';
 import { t, siteLang } from '../i18n';
 
 interface Props {
@@ -14,22 +14,27 @@ interface Props {
 
 const { title, description, seo } = Astro.props;
 const lang = Astro.props.lang || siteLang;
+// The owner's own HTML (config `header` / `footer`), trusted
+const header = loc(config.header, lang);
+const footer = loc(config.footer, lang);
 ---
 
 <Shell title={title} description={description} lang={lang} seo={seo}>
 	<slot name="head" slot="head" />
 	<header>
 		<div class="header-content">
-			<a href={`${base}/`} class="logo">
-				{
-					config.logo ? (
-						<img src={`${base}${config.logo}`} alt={config.title} class="logo-img" />
-					) : (
-						<span class="logo-icon">🎬</span>
-					)
-				}
-				<span class="logo-text">{config.title}</span>
-			</a>
+			{header ? <div class="logo" set:html={header} /> : (
+				<a href={`${base}/`} class="logo">
+					{
+						config.logo ? (
+							<img src={`${base}${config.logo}`} alt={config.title} class="logo-img" />
+						) : (
+							<span class="logo-icon">🎬</span>
+						)
+					}
+					<span class="logo-text">{config.title}</span>
+				</a>
+			)}
 			<ThemeSwitcher lang={lang} />
 		</div>
 	</header>
@@ -38,9 +43,13 @@ const lang = Astro.props.lang || siteLang;
 	</main>
 	<footer>
 		<div class="footer-content">
-			<span>© {new Date().getFullYear()} {config.title}</span>
-			<span>·</span>
-			<span>{t(lang, 'builtWith')}</span>
+			{footer ? <div set:html={footer} /> : (
+				<>
+					<span>© {new Date().getFullYear()} {config.title}</span>
+					<span>·</span>
+					<span>{t(lang, 'builtWith')}</span>
+				</>
+			)}
 		</div>
 	</footer>
 </Shell>

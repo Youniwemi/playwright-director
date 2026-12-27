@@ -56,6 +56,11 @@ export interface SiteConfig {
 	/** Custom analytics: raw HTML written as is in the `<head>` of every page (analytics snippet,
 	 *  site verification…). Trusted content, inserted without any check. */
 	head?: string;
+	/** Your own header: raw HTML in place of the logo + title link, on every page. The language links, theme
+	 *  links and app button stay. One string, or one per language. Trusted content, inserted without any check. */
+	header?: Localized;
+	/** Your own footer: raw HTML in place of the whole footer line, "built with" included. Same rules as `header`. */
+	footer?: Localized;
 	/** Folder copied over the site's `src/` — replaces any component, theme or page file */
 	overrides?: string;
 	/** Links between builds of this gallery in other themes: `{ 'Academy': '/help/', 'Classic': '/help/classic/' }` */

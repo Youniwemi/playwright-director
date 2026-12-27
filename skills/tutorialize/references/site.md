@@ -36,6 +36,8 @@ export default {
 | `css` | — | Extra stylesheet, loaded after the theme |
 | `overrides` | — | Folder copied over the site `src/` — replaces any page, component or theme file (§4) |
 | `head` | — | Custom analytics: raw HTML in every page's `<head>` (§5b) |
+| `header` | logo + title link | Your own header: raw HTML, a string or one per language (§5c) |
+| `footer` | © year title · built with | Your own footer line: raw HTML, a string or one per language (§5c) |
 | `appUrl` | — | App origin: resolves `links.app` paths; header button + call-to-action. `{lang}` is replaced |
 | `docsUrl` | — | Docs origin for `links.docs` paths; `{lang}` is replaced by the tutorial language |
 | `cta` | `true` | Académie "your turn" panel (needs an app link) |
@@ -142,6 +144,21 @@ head: `<script>myAnalytics.init('YOUR_PROJECT_KEY');</script>`
 - No client-side router: a script runs once per page view (not again on a back/forward cache restore).
 - Not in the in-app widget. A `targets` entry can replace it, or drop it with `head: null`.
 
+## 5c. Your own header and footer (`header`, `footer`)
+
+```js
+header: `<a href="https://example.com"><img src="https://example.com/logo.svg" alt="Example"></a> <a href="https://example.com/pricing">Pricing</a>`,
+footer: { en: `<a href="https://example.com/terms">Terms</a> · © Example`, fr: `<a href="https://example.com/fr/terms">Conditions</a> · © Example` },
+```
+
+- `header` replaces the logo + title link only: language links, theme links and app button stay.
+  `footer` replaces the whole line, "built with" included. On every page, both themes, build and `--dev`.
+- A string = every language. An object = one per language; a missing one gets the site language, else the first.
+- **Inserted without any check**, like `head`: only use HTML the site owner trusts. Absolute URLs.
+- Links and images are aligned, images capped at 36px, and the bar wraps on phones. The rest goes in `css`:
+  `.ac-logo` / `.ac-footer` (Académie), `.logo` / `.footer-content` (Classic).
+- A `targets` entry can replace them, or drop them with `null`.
+
 ## 6. Languages
 
 - `lang: 'fr,en,ar'`: `/` = fr home, `/en/`, `/ar/` = the others; ar/he/fa/ur pages are RTL.
@@ -221,6 +238,7 @@ npx playwright-director build-site --target public  # no admin tutorials → tut
 - [ ] Académie chips: `roles` per reader profile (short labels), never one chip per section
 - [ ] Tests that show an app screen set `links.app`; tests with a docs page set `links.docs`
 - [ ] Analytics or verification tags go in `head`, never in hand-edited built HTML
+- [ ] The owner's logo, menu or legal links go in `header` / `footer`, never in an `overrides` copy of `Layout.astro`
 - [ ] Customization uses tokens first, `css` second, `overrides` last
 - [ ] `--only` builds are for checking a page — deploy a full build
 - [ ] Internal tutorials stay out of a public build with `exclude` in a target, never by deleting their section

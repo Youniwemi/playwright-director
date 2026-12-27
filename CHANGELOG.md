@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.12
+
+### Added
+
+- **Your own header and footer** (`header` / `footer` options of the site config): raw HTML in place of the logo + title link and of the footer line, on every gallery page, both themes. One string, or one per language. The language links, theme links and app button stay. It is inserted without any check.
+
 ## 0.6.11
 
 ### Added
