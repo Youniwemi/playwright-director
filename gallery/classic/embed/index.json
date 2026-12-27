@@ -18,7 +18,7 @@
       "slug": "split-screen-demo",
       "title": "Split screen demo",
       "duration": "0:21",
-      "durationSeconds": 21.1,
+      "durationSeconds": 21.4,
       "lang": "fr",
       "langs": [
         "fr"
@@ -51,7 +51,7 @@
       "slug": "first-invoice-social",
       "title": "Your first invoice",
       "duration": "0:24",
-      "durationSeconds": 24.2,
+      "durationSeconds": 24.1,
       "lang": "en",
       "langs": [
         "en"
@@ -62,7 +62,7 @@
       "slug": "zoom-demo",
       "title": "Zooming on what matters",
       "duration": "0:44",
-      "durationSeconds": 43.8,
+      "durationSeconds": 43.7,
       "lang": "en",
       "langs": [
         "en"
@@ -149,8 +149,8 @@
       "id": "academy-tour-mobile",
       "slug": "academy-tour-mobile",
       "title": "Your help center, built from your tests",
-      "duration": "0:53",
-      "durationSeconds": 52.6,
+      "duration": "0:50",
+      "durationSeconds": 49.8,
       "lang": "en",
       "langs": [
         "en"
@@ -173,7 +173,7 @@
       "slug": "mobile-split-demo",
       "title": "Mobile split demo",
       "duration": "0:16",
-      "durationSeconds": 15.6,
+      "durationSeconds": 15.5,
       "lang": "fr",
       "langs": [
         "fr"

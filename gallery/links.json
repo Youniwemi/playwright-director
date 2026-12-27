@@ -36,7 +36,7 @@
       "url": "https://youniwemi.github.io/playwright-director/gallery/first-invoice-social-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/first-invoice-social-demo-poster.webp",
       "duration": "0:24",
-      "durationSeconds": 24.2
+      "durationSeconds": 24.1
     }
   ],
   "https://github.com/Youniwemi/playwright-director/#zooming-on-an-element": [
@@ -47,7 +47,7 @@
       "url": "https://youniwemi.github.io/playwright-director/gallery/zoom-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/zoom-demo-poster.webp",
       "duration": "0:44",
-      "durationSeconds": 43.8
+      "durationSeconds": 43.7
     }
   ],
   "https://github.com/Youniwemi/playwright-director/#fast-forwarding-long-waits": [
@@ -79,8 +79,8 @@
       "title": "Your help center, built from your tests",
       "url": "https://youniwemi.github.io/playwright-director/gallery/academy-tour-mobile/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/academy-tour-mobile-poster.webp",
-      "duration": "0:53",
-      "durationSeconds": 52.6
+      "duration": "0:50",
+      "durationSeconds": 49.8
     },
     {
       "slug": "academy-tour",
@@ -100,7 +100,7 @@
       "url": "https://youniwemi.github.io/playwright-director/gallery/mobile-split-demo/",
       "poster": "https://youniwemi.github.io/playwright-director/gallery/videos/mobile-split-demo-poster.webp",
       "duration": "0:16",
-      "durationSeconds": 15.6
+      "durationSeconds": 15.5
     }
   ]
 }

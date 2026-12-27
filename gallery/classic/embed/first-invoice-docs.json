@@ -20,7 +20,7 @@
   "steps": [
     {
       "num": 1,
-      "at": 3.08,
+      "at": 3.07,
       "title": "Start a new invoice",
       "key": "Start a new invoice",
       "text": "Start a new invoice. It begins as a draft, so nothing leaves until you decide.",
@@ -28,7 +28,7 @@
     },
     {
       "num": 2,
-      "at": 5.54,
+      "at": 5.53,
       "title": "Pick your client",
       "key": "Pick your client",
       "text": "Pick your client. Their address and tax ID fill in by themselves.",
@@ -43,26 +43,26 @@
       "image": "videos/first-invoice-docs-snippet-step-3.webp"
     },
     {
-      "at": 12.02,
+      "at": 12.08,
       "text": "Why drafts have no number. Invoice numbers must follow each other with no gap, so a number is only given when the invoice is sent.",
       "context": true
     },
     {
       "num": 4,
-      "at": 12.03,
+      "at": 12.08,
       "title": "Check the total",
       "key": "Check the total",
       "text": "Check the total. VAT included, it is exactly what your client will pay.",
       "image": "videos/first-invoice-docs-snippet-step-4.webp"
     },
     {
-      "at": 15.5,
+      "at": 15.55,
       "text": "Sending is final. Once sent, an invoice can no longer be edited, only cancelled with a credit note.",
       "context": true
     },
     {
       "num": 5,
-      "at": 17.9,
+      "at": 17.94,
       "title": "Send it",
       "key": "Send it",
       "text": "Send it. It gets its number now, and your client receives it by email.",
