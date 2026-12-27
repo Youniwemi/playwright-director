@@ -75,7 +75,9 @@ export function scaffold(config: SiteConfig, manifest: VideoManifest, tempDir: s
 		cta: config.cta !== false,
 		strings: mergeStrings(config.strings),
 		siteUrl: site,
-		head: config.head
+		head: config.head,
+		header: config.header,
+		footer: config.footer
 	};
 
 	if (config.logo && existsSync(config.logo)) {

@@ -340,7 +340,8 @@ URLs and chapter times (`steps[].at`, seconds). Schema:
 `schemas/embed-v1.schema.json`.
 
 Custom analytics: the site config `head` option writes your snippet (or any other
-tag) into every page's `<head>`, without any check (`site.md` §5b).
+tag) into every page's `<head>`, without any check (`site.md` §5b). `header` and `footer` put your own HTML in place
+of the gallery's logo + title and footer line, per language if needed (`site.md` §5c).
 
 One config can build several sites: `build-site --target public` merges
 `targets.public` over the config, and `tutorials.exclude` / `include`

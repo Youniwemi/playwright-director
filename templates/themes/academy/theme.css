@@ -314,6 +314,35 @@ button.ac-chip {
 	}
 }
 
+/* Your own header (config `header`): a <div> where the default logo is an <a>. :where() keeps the
+   specificity of a plain class, so a simple `.ac-logo a` in the `css` file wins. */
+.ac-header-row:where(:has(> div.ac-logo)) {
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+	padding-block: 0.5rem;
+}
+
+.ac-logo:where(div),
+.ac-logo nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	font: 600 0.95rem var(--pd-font-body);
+}
+
+.ac-logo a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-height: 2.25rem;
+	text-decoration: none;
+}
+
+.ac-logo img {
+	max-height: 2.25rem;
+	width: auto;
+}
+
 /* ── Hero ─────────────────────────────────────────────────────── */
 .ac-hero {
 	display: grid;
@@ -1109,6 +1138,12 @@ button.ac-chip {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
+}
+
+.ac-footer img {
+	max-height: 2.25rem;
+	width: auto;
+	vertical-align: middle;
 }
 
 @media (prefers-reduced-motion: reduce) {

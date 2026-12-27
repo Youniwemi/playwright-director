@@ -2,7 +2,7 @@
 import Shell from '../layouts/Shell.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import type { SeoProps } from '../components/Seo.astro';
-import { config, base, homeOf, appHref } from '../lib/site';
+import { config, base, homeOf, appHref, loc } from '../lib/site';
 import { t, siteLang } from '../i18n';
 
 interface Props {
@@ -17,6 +17,9 @@ interface Props {
 const { title, description, seo, main = true } = Astro.props;
 const Main = main ? 'main' : 'div';
 const lang = Astro.props.lang || siteLang;
+// The owner's own HTML (config `header` / `footer`), trusted
+const header = loc(config.header, lang);
+const footer = loc(config.footer, lang);
 ---
 
 <Shell title={title} description={description} lang={lang} seo={seo}>
@@ -24,10 +27,12 @@ const lang = Astro.props.lang || siteLang;
 	<header class="ac-header">
 		<div class="ac-wrap">
 			<div class="ac-header-row" style="view-transition-name: ac-header">
-				<a href={homeOf(lang)} class="ac-logo">
-					{config.logo && <img src={`${base}${config.logo}`} alt="" class="ac-logo-img" />}
-					<span>{config.title}</span>
-				</a>
+				{header ? <div class="ac-logo" set:html={header} /> : (
+					<a href={homeOf(lang)} class="ac-logo">
+						{config.logo && <img src={`${base}${config.logo}`} alt="" class="ac-logo-img" />}
+						<span>{config.title}</span>
+					</a>
+				)}
 				<div class="ac-header-end">
 					<slot name="nav" />
 					<ThemeSwitcher lang={lang} />
@@ -43,9 +48,13 @@ const lang = Astro.props.lang || siteLang;
 	</Main>
 	<footer class="ac-footer">
 		<div class="ac-wrap">
-			<span>© {new Date().getFullYear()} {config.title}</span>
-			<span aria-hidden="true">·</span>
-			<span>{t(lang, 'builtWith')}</span>
+			{footer ? <div set:html={footer} /> : (
+				<>
+					<span>© {new Date().getFullYear()} {config.title}</span>
+					<span aria-hidden="true">·</span>
+					<span>{t(lang, 'builtWith')}</span>
+				</>
+			)}
 		</div>
 	</footer>
 </Shell>

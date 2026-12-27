@@ -67,6 +67,7 @@ Most software teams maintain **tests** and **documentation** separately. Tests v
 - **Public & internal builds** — `build-site --target public` merges a named config override; `tutorials.exclude` leaves whole sections or slug globs out with no trace
 - **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang and Google video entries, canonical and Open Graph tags
 - **Custom analytics** — `head` adds your analytics snippet (or any other tag) to the `<head>` of every gallery page
+- **Your own header and footer** — your logo and menu at the top of the gallery, your links and legal text at the bottom, per language
 - **App and docs links** — each video links to the matching screen of your app and page of your docs
 - **In-app help widget** — the published gallery serves a `widget.js`: one `data-tutorial` attribute opens any tutorial as an overlay inside your own app
 - **Zero runtime overhead** — All tutorial logic is no-op when `TUTORIAL_MODE` is not set
@@ -1011,6 +1012,41 @@ export default {
 - It covers the gallery pages only: not the in-app widget, which runs inside your app.
 - `targets` can change or drop it, e.g. `targets: { internal: { head: null } }`.
 
+### Your own header and footer
+
+Make the gallery look like a part of your website: your logo and menu at the top, your links and legal
+text at the bottom. `header` and `footer` are raw HTML, one string for every language or one per language:
+
+```js
+// tutorial-site.config.js
+export default {
+  // …
+  header: `<a href="https://example.com"><img src="https://example.com/logo.svg" alt="Example"></a> <a href="https://example.com/pricing">Pricing</a>`,
+  footer: {
+    en: `<a href="https://example.com/terms">Terms</a> · © Example`,
+    fr: `<a href="https://example.com/fr/terms">Conditions</a> · © Example`,
+  },
+};
+```
+
+![Académie home with its own logo and menu in the header, and its own links in the footer](docs/images/header-footer-academy.png)
+
+| Classic | On a phone, in Arabic (Académie, Classic) |
+|---|---|
+| ![Classic home with its own header and footer](docs/images/header-footer-classic.png) | ![Own header and footer at 375 px, right to left, in both themes](docs/images/header-footer-mobile.png) |
+
+- `header` replaces the logo and title link only. The language links, the theme links and the "Open the
+  app" button stay where they are.
+- `footer` replaces the whole footer line, "built with" included.
+- They are on every page (homes and video pages), in both themes, `--dev` included. A language missing
+  from the object gets the text of the site's default language, else the first one.
+- **The content is inserted without any check**, like `head`: nothing is escaped, so only put there HTML
+  you trust.
+- Links and images are aligned, images are at most 36 px high, and the bar wraps on a phone. For anything
+  else, use your `css` file: `.ac-logo` / `.ac-footer` (Académie), `.logo` / `.footer-content` (Classic).
+- Use absolute URLs for links and images: the same HTML is on every page.
+- `targets` can change or drop them, e.g. `targets: { internal: { header: null } }`.
+
 ### In-app help widget
 
 The published gallery doubles as a documentation backend for your app. Every
@@ -1137,6 +1173,8 @@ export default {
   overrides: "./tutorials/site/",  // Optional: folder copied over the site src/
   themeSwitcher: { Académie: "/help/", Classic: "/help/classic/" },  // Optional: links between builds
   head: `<meta name="site-verification" content="YOUR_TOKEN">`,  // Optional: Custom analytics, raw HTML in every <head>
+  header: `<a href="https://example.com">Example</a>`,  // Optional: your own HTML in place of the logo + title link
+  footer: { en: `© Example`, fr: `© Exemple` },          // Optional: your own footer line (both: a string, or one per language)
   // primaryColor / font: pre-0.6 spellings of tokens.primary / tokens.fontBody, still read
 
   // Links (optional)

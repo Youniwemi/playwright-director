@@ -106,8 +106,38 @@ header {
 	width: auto;
 }
 
+/* Your own header (config `header`): a <div> where the default logo is an <a>. :where() keeps the
+   specificity of a plain class, so a simple `.logo a` in the `css` file wins. */
+.header-content:where(:has(> div.logo)) {
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+}
+
+.logo:where(div),
+.logo nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	font-size: 1rem;
+}
+
+.logo a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.25rem;
+	color: inherit;
+	text-decoration: none;
+}
+
+.logo img {
+	max-height: 2.25rem;
+	width: auto;
+}
+
 .theme-switcher {
 	display: flex;
+	margin-inline-start: auto;
 	gap: 0.25rem;
 	padding: 0.25rem;
 	border: 1px solid var(--pd-border);
@@ -252,6 +282,21 @@ footer {
 
 .footer-content a:hover {
 	color: var(--pd-primary);
+}
+
+/* Your own footer (config `footer`): links sit in running text, so they are underlined */
+.footer-content > div {
+	text-align: center;
+}
+
+.footer-content :where(div) a {
+	text-decoration: underline;
+}
+
+.footer-content img {
+	max-height: 2.25rem;
+	width: auto;
+	vertical-align: middle;
 }
 
 /* Responsive */
