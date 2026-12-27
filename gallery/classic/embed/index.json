@@ -7,7 +7,7 @@
       "slug": "two-profiles-one-video",
       "title": "Two profiles, one video",
       "duration": "0:22",
-      "durationSeconds": 21.8,
+      "durationSeconds": 21.9,
       "lang": "en",
       "langs": [
         "en"
@@ -18,7 +18,7 @@
       "slug": "split-screen-demo",
       "title": "Split screen demo",
       "duration": "0:21",
-      "durationSeconds": 21.4,
+      "durationSeconds": 21.3,
       "lang": "fr",
       "langs": [
         "fr"
@@ -40,7 +40,7 @@
       "slug": "first-invoice-docs",
       "title": "Your first invoice",
       "duration": "0:27",
-      "durationSeconds": 26.7,
+      "durationSeconds": 26.8,
       "lang": "en",
       "langs": [
         "en"
@@ -51,7 +51,7 @@
       "slug": "first-invoice-social",
       "title": "Your first invoice",
       "duration": "0:24",
-      "durationSeconds": 24.1,
+      "durationSeconds": 24.2,
       "lang": "en",
       "langs": [
         "en"
@@ -62,7 +62,7 @@
       "slug": "zoom-demo",
       "title": "Zooming on what matters",
       "duration": "0:44",
-      "durationSeconds": 43.7,
+      "durationSeconds": 44,
       "lang": "en",
       "langs": [
         "en"
@@ -73,7 +73,7 @@
       "slug": "fast-forward-demo",
       "title": "Skipping the waits",
       "duration": "0:24",
-      "durationSeconds": 23.7,
+      "durationSeconds": 23.8,
       "lang": "en",
       "langs": [
         "en"
@@ -149,8 +149,8 @@
       "id": "academy-tour-mobile",
       "slug": "academy-tour-mobile",
       "title": "Your help center, built from your tests",
-      "duration": "0:50",
-      "durationSeconds": 49.8,
+      "duration": "0:51",
+      "durationSeconds": 51.1,
       "lang": "en",
       "langs": [
         "en"
@@ -162,7 +162,7 @@
       "slug": "academy-tour",
       "title": "Your help center, built from your tests",
       "duration": "0:49",
-      "durationSeconds": 48.9,
+      "durationSeconds": 49.5,
       "lang": "en",
       "langs": [
         "en"
@@ -173,7 +173,7 @@
       "slug": "mobile-split-demo",
       "title": "Mobile split demo",
       "duration": "0:16",
-      "durationSeconds": 15.5,
+      "durationSeconds": 15.6,
       "lang": "fr",
       "langs": [
         "fr"
