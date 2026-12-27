@@ -53,6 +53,9 @@ export interface SiteConfig {
 	googleFonts?: string[] | false;
 	/** Extra stylesheet, loaded after the theme */
 	css?: string;
+	/** Custom analytics: raw HTML written as is in the `<head>` of every page (analytics snippet,
+	 *  site verification…). Trusted content, inserted without any check. */
+	head?: string;
 	/** Folder copied over the site's `src/` — replaces any component, theme or page file */
 	overrides?: string;
 	/** Links between builds of this gallery in other themes: `{ 'Academy': '/help/', 'Classic': '/help/classic/' }` */

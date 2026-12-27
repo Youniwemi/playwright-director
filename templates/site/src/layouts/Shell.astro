@@ -39,6 +39,7 @@ const fonts: string[] = config.googleFonts ?? [];
 			</>
 		)}
 		<slot name="head" />
+		{config.head && <Fragment set:html={config.head} />}
 	</head>
 	<body>
 		<slot />

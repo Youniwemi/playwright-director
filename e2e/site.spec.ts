@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import type { Server } from 'http';
 import { execFileSync } from 'child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
 import { buildSite } from '../src/site/build-site.js';
@@ -10,9 +10,10 @@ import { serveStatic } from './static-server.js';
 
 /**
  * The built gallery, both themes, fr + ar: layout at phone and desktop width, search,
- * chapter seeking (+ `?t=`), axe. Builds two sites from a generated 12 s video (needs ffmpeg).
+ * chapter seeking (+ `?t=`), axe, the `head` option. Builds two sites from a generated 12 s video (needs ffmpeg).
  */
 const THEMES = ['academy', 'classic'] as const;
+const HEAD = `<script>window.analytics = 'on';</script>`;
 let root: string;
 const servers: Server[] = [];
 const origins: Record<string, string> = {};
@@ -60,7 +61,7 @@ test.beforeAll(async () => {
 		const output = join(root, theme);
 		// .mjs: Playwright's loader turns a .js config outside a "type": "module" package into CommonJS
 		const configPath = join(root, `${theme}.config.mjs`);
-		writeFileSync(configPath, `export default ${JSON.stringify({ title: 'Aide', theme, input: root, timelines, videos, output, lang: 'fr,ar', baseUrl: '/', tutorials: { roles: { payroll: { label: { fr: 'Je gère la paie', ar: 'أدير الأجور' }, sections: ['payroll'] } } } })};`);
+		writeFileSync(configPath, `export default ${JSON.stringify({ title: 'Aide', theme, input: root, timelines, videos, output, lang: 'fr,ar', baseUrl: '/', head: HEAD, tutorials: { roles: { payroll: { label: { fr: 'Je gère la paie', ar: 'أدير الأجور' }, sections: ['payroll'] } } } })};`);
 		await buildSite(configPath);
 		origins[theme] = await serve(output);
 	}
@@ -73,6 +74,17 @@ test.afterAll(() => {
 
 for (const theme of THEMES) {
 	test.describe(`${theme} site`, () => {
+		test('head option: once in the <head> of every page', () => {
+			const dir = join(root, theme);
+			const pages = (readdirSync(dir, { recursive: true }) as string[]).filter((f) => f.endsWith('.html'));
+			expect(pages.length).toBeGreaterThanOrEqual(6); // 2 homes, 4 video pages
+			for (const file of pages) {
+				const html = readFileSync(join(dir, file), 'utf-8');
+				expect(html.split(HEAD), file).toHaveLength(2);
+				expect(html.split('</head>')[0], file).toContain(HEAD);
+			}
+		});
+
 		for (const width of [375, 1280]) {
 			test(`no horizontal overflow at ${width}px (fr + ar, home + video page)`, async ({ page }) => {
 				await page.setViewportSize({ width, height: 800 });

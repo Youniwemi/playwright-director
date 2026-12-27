@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.11
+
+### Added
+
+- **Custom analytics** (`head` option of the site config): raw HTML written as is in the `<head>` of every gallery page — your analytics snippet, a site verification tag, any other head tag. It is inserted without any check.
+
 ## 0.6.10
 
 ### Added

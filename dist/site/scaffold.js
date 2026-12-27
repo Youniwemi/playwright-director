@@ -65,7 +65,8 @@ export function scaffold(config, manifest, tempDir) {
         appUrl: config.appUrl,
         cta: config.cta !== false,
         strings: mergeStrings(config.strings),
-        siteUrl: site
+        siteUrl: site,
+        head: config.head
     };
     if (config.logo && existsSync(config.logo)) {
         const logoExt = config.logo.split('.').pop();

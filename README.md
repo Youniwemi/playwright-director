@@ -66,6 +66,7 @@ Most software teams maintain **tests** and **documentation** separately. Tests v
 - **Two site themes** — Académie (editorial: hero, search, sections, course drawer) or Classic (card grid); design tokens, extra CSS or file overrides for your brand
 - **Public & internal builds** — `build-site --target public` merges a named config override; `tutorials.exclude` leaves whole sections or slug globs out with no trace
 - **SEO built in** — VideoObject JSON-LD with chapters, `sitemap.xml` with hreflang and Google video entries, canonical and Open Graph tags
+- **Custom analytics** — `head` adds your analytics snippet (or any other tag) to the `<head>` of every gallery page
 - **App and docs links** — each video links to the matching screen of your app and page of your docs
 - **In-app help widget** — the published gallery serves a `widget.js`: one `data-tutorial` attribute opens any tutorial as an overlay inside your own app
 - **Zero runtime overhead** — All tutorial logic is no-op when `TUTORIAL_MODE` is not set
@@ -985,6 +986,31 @@ because Google only indexes a video that is the main content of its page. A bare
 
 The full option reference is [`skills/tutorialize/references/site.md`](skills/tutorialize/references/site.md).
 
+### Custom analytics
+
+Measure the gallery's visits with your own tool (PostHog, Plausible, Matomo, Google Analytics…).
+`head` is a string of raw HTML: paste the snippet your tool gives you, and `build-site` writes it as is,
+once, in the `<head>` of every page (homes and video pages, both themes, `--dev` included):
+
+```js
+// tutorial-site.config.js
+export default {
+  // …
+  head: `<script>
+    myAnalytics.init('YOUR_PROJECT_KEY');
+  </script>`,
+};
+```
+
+- The same option takes any other tag for the head: site verification `<meta>`, a `<link>`, a `<style>`.
+- **The content is inserted without any check.** Nothing is escaped, validated or rewritten, so only put
+  there code you trust. In a JS template literal, `` ` ``, `\` and `${` follow JavaScript rules; wrap the
+  snippet in `String.raw` when it contains backslashes, or read it from a file with `readFileSync`.
+- Every navigation in the gallery loads a new document (no client-side router), so a script runs once per
+  page view. A page the browser restores from its back/forward cache does not run it again.
+- It covers the gallery pages only: not the in-app widget, which runs inside your app.
+- `targets` can change or drop it, e.g. `targets: { internal: { head: null } }`.
+
 ### In-app help widget
 
 The published gallery doubles as a documentation backend for your app. Every
@@ -1110,6 +1136,7 @@ export default {
   css: "./tutorials/site.css",     // Optional: extra stylesheet, after the theme
   overrides: "./tutorials/site/",  // Optional: folder copied over the site src/
   themeSwitcher: { Académie: "/help/", Classic: "/help/classic/" },  // Optional: links between builds
+  head: `<meta name="site-verification" content="YOUR_TOKEN">`,  // Optional: Custom analytics, raw HTML in every <head>
   // primaryColor / font: pre-0.6 spellings of tokens.primary / tokens.fontBody, still read
 
   // Links (optional)
