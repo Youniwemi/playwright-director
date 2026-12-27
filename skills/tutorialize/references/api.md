@@ -339,6 +339,9 @@ equivalent. Apps with their own player use the headless API:
 URLs and chapter times (`steps[].at`, seconds). Schema:
 `schemas/embed-v1.schema.json`.
 
+Custom analytics: the site config `head` option writes your snippet (or any other
+tag) into every page's `<head>`, without any check (`site.md` §5b).
+
 One config can build several sites: `build-site --target public` merges
 `targets.public` over the config, and `tutorials.exclude` / `include`
 (`{ categories, slugs }`, slug globs like `admin-*`) leave whole tutorials out —

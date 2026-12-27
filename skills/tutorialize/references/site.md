@@ -35,6 +35,7 @@ export default {
 | `googleFonts` | theme fonts | `['Manrope:wght@400;600']`; `false` = load none |
 | `css` | — | Extra stylesheet, loaded after the theme |
 | `overrides` | — | Folder copied over the site `src/` — replaces any page, component or theme file (§4) |
+| `head` | — | Custom analytics: raw HTML in every page's `<head>` (§5b) |
 | `appUrl` | — | App origin: resolves `links.app` paths; header button + call-to-action. `{lang}` is replaced |
 | `docsUrl` | — | Docs origin for `links.docs` paths; `{lang}` is replaced by the tutorial language |
 | `cta` | `true` | Académie "your turn" panel (needs an app link) |
@@ -128,6 +129,19 @@ const tutorial = new Tutorial(page, {
   (`slug, lang, url, title, poster, durationSeconds`), so the docs site can render "watch the video" cards.
 - The widget payloads (`embed/<slug>.json`) carry `links` too.
 
+## 5b. Custom analytics (`head`)
+
+```js
+head: `<script>myAnalytics.init('YOUR_PROJECT_KEY');</script>`
+```
+
+- Written as is, once, in the `<head>` of every page (both themes, build and `--dev`). The same option
+  takes any other head tag (site verification `<meta>`, `<link>`, `<style>`).
+- **Inserted without any check**: nothing is escaped or rewritten. Only use code the site owner trusts.
+- A JS template literal interprets `\` and `${`: use `String.raw` or `readFileSync` when the snippet has them.
+- No client-side router: a script runs once per page view (not again on a back/forward cache restore).
+- Not in the in-app widget. A `targets` entry can replace it, or drop it with `head: null`.
+
 ## 6. Languages
 
 - `lang: 'fr,en,ar'`: `/` = fr home, `/en/`, `/ar/` = the others; ar/he/fa/ur pages are RTL.
@@ -206,6 +220,7 @@ npx playwright-director build-site --target public  # no admin tutorials → tut
 - [ ] `featured` names an existing slug
 - [ ] Académie chips: `roles` per reader profile (short labels), never one chip per section
 - [ ] Tests that show an app screen set `links.app`; tests with a docs page set `links.docs`
+- [ ] Analytics or verification tags go in `head`, never in hand-edited built HTML
 - [ ] Customization uses tokens first, `css` second, `overrides` last
 - [ ] `--only` builds are for checking a page — deploy a full build
 - [ ] Internal tutorials stay out of a public build with `exclude` in a target, never by deleting their section
